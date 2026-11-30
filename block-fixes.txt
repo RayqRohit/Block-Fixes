@@ -1,0 +1,3091 @@
+php file : 
+
+<?php
+$section_subtitle=get_sub_field('mobility_pathway_exchange_partners_subtitle');
+$section_title=get_sub_field('mobility_pathway_exchange_partners_title');
+$title_highlight=get_sub_field('mobility_pathway_exchange_partners_highlight');
+$section_description=get_sub_field('mobility_pathway_exchange_partners_description');
+$partner_cards=get_sub_field('mobility_pathway_exchange_partners_cards');
+?>
+
+<section class="pathway-exchange-partners-section py-5" id="partner-universities">
+    <div class="container text-center pt-4">
+        <?php if($section_subtitle): ?>
+            <h4 class="pathway-exchange-partners-subtitle text-start">
+                <?php echo esc_html($section_subtitle); ?>
+            </h4>
+        <?php endif; ?>
+
+        <?php if($section_title || $title_highlight): ?>
+            <h2 class="pathway-exchange-partners-title text-start mb-3">
+                <?php if($section_title): ?>
+                    <?php echo esc_html($section_title); ?>
+                <?php endif; ?>
+
+                <?php if($title_highlight): ?>
+                    <span class="pathway-exchange-partners-highlight">
+                        <?php echo esc_html($title_highlight); ?>
+                    </span>
+                <?php endif; ?>
+            </h2>
+        <?php endif; ?>
+
+        <?php if($section_description): ?>
+            <p class="pathway-exchange-partners-desc text-start mb-5">
+                <?php echo nl2br(esc_html($section_description)); ?>
+            </p>
+        <?php endif; ?>
+    </div>
+
+    <?php if($partner_cards): ?>
+        <div class="pathway-exchange-partners-slider-wrapper position-relative overflow-hidden">
+            <div class="pathway-exchange-partners-slider">
+
+                <?php foreach($partner_cards as $card): ?>
+                    <?php
+                    $partner_image=$card['partner_image'];
+                    $partner_country=$card['partner_country'];
+                    $partner_programs=$card['partner_programs'];
+                    $partner_name=$card['partner_name'];
+                    ?>
+
+                    <div class="pathway-exchange-partners-slide px-2">
+                        <div class="pathway-exchange-partners-card position-relative overflow-hidden">
+
+                            <?php if($partner_image): ?>
+                                <img src="<?php echo esc_url($partner_image['url']); ?>"
+                                    alt="<?php echo esc_attr($partner_image['alt']?:$partner_name); ?>"
+                                    class="w-100 h-100 object-fit-cover">
+                            <?php endif; ?>
+
+                            <div class="pathway-exchange-partners-overlay position-absolute top-0 start-0 w-100 h-100 p-4 d-flex flex-column justify-content-between">
+
+                                <div class="d-flex justify-content-between w-100">
+                                    <?php if($partner_country): ?>
+                                        <span class="badge text-bg-dark opacity-75 rounded-pill px-3 py-2">
+                                            <?php echo esc_html($partner_country); ?>
+                                        </span>
+                                    <?php endif; ?>
+
+                                    <?php if($partner_programs): ?>
+                                        <span class="badge text-bg-dark opacity-75 rounded-pill px-3 py-2">
+                                            <?php echo esc_html($partner_programs); ?>
+                                        </span>
+                                    <?php endif; ?>
+                                </div>
+
+                                <?php if($partner_name): ?>
+                                    <h4 class="text-white mb-0 text-start">
+                                        <?php echo esc_html($partner_name); ?>
+                                    </h4>
+                                <?php endif; ?>
+
+                            </div>
+                        </div>
+                    </div>
+
+                <?php endforeach; ?>
+
+            </div>
+        </div>
+    <?php endif; ?>
+</section>
+
+
+css file :
+
+.international-relations-mous-section,
+.pathway-exchange-partners-section {
+    font-family: var(--font-figtree);
+    font-weight: 400;
+}
+
+/* =========================================================
+    Pathway Exchange Partners Section
+    ========================================================= */
+
+    .pathway-exchange-partners-section {
+        background-color: #ffffff;
+        font-family: var(--font-figtree);
+        font-weight: 400;
+    }
+
+    .pathway-exchange-partners-subtitle {
+        font-family: var(--font-figtree-bold);
+        font-weight: 700;
+        font-size: 28px;
+        color: #000;
+        margin-bottom: 7px;
+    }
+
+    .pathway-exchange-partners-title {
+        font-family: var(--font-polymath-bold);
+        font-weight: 700;
+        font-size: 60px;
+        color: #0b0433;
+        margin-bottom: 20px;
+        line-height: 1.1;
+        letter-spacing: -1px;
+    }
+
+    .pathway-exchange-partners-highlight {
+        background: var(--New, linear-gradient(90deg, #B53C72 0%, #5641E0 100%));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .pathway-exchange-partners-desc {
+        font-family: var(--font-figtree-regular);
+        font-weight: 400;
+        font-size: 18px;
+        color: #444;
+        max-width: 900px;
+    }
+
+    /* 3D Center Mode Slider Styles */
+    .pathway-exchange-partners-slider-wrapper::before,
+    .pathway-exchange-partners-slider-wrapper::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 250px;
+        z-index: 20;
+        pointer-events: none;
+    }
+
+    .pathway-exchange-partners-slider-wrapper::before {
+        left: 0;
+        background: linear-gradient(to right, #ffffff 0%, rgba(255, 255, 255, 0) 100%);
+    }
+
+    .pathway-exchange-partners-slider-wrapper::after {
+        right: 0;
+        background: linear-gradient(to left, #ffffff 0%, rgba(255, 255, 255, 0) 100%);
+    }
+
+    .pathway-exchange-partners-slider {
+        padding: 80px 0 30px 0 !important;
+        /* Space for scaling and dots */
+    }
+
+    .pathway-exchange-partners-slider .slick-list {
+        overflow: visible;
+    }
+
+    .pathway-exchange-partners-slide {
+        transition: all 0.5s ease;
+        opacity: 1;
+    }
+
+    /* Outer cards (Left side default): scale down and push RIGHT towards center */
+    .pathway-exchange-partners-slide:not(.slick-active) {
+        transform: scale(0.7) translateX(100px);
+    }
+
+    /* Outer cards (Right side): scale down and push LEFT towards center */
+    .pathway-exchange-partners-slide.slick-center~.pathway-exchange-partners-slide:not(.slick-active) {
+        transform: scale(0.7) translateX(-100px);
+    }
+
+    .pathway-exchange-partners-slide.slick-active {
+        transform: scale(0.9);
+    }
+
+    .pathway-exchange-partners-slide.slick-center {
+        transform: scale(1.05);
+        z-index: 10;
+    }
+
+    .pathway-exchange-partners-card {
+        border-radius: 20px;
+        height: 450px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .pathway-exchange-partners-overlay {
+        background: linear-gradient(to bottom, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.1) 50%, rgba(0, 0, 0, 0.8) 100%);
+        opacity: 1;
+    }
+
+    .pathway-exchange-partners-overlay h4 {
+        font-family: var(--font-figtree-bold);
+        font-weight: 700;
+        font-size: 24px;
+    }
+
+    .pathway-exchange-partners-overlay .badge {
+        font-family: var(--font-figtree-bold);
+        font-weight: 700;
+        font-size: 12px;
+    }
+
+    /* Custom Dots for Success Slider */
+    .pathway-exchange-success-slider .slick-dots {
+        bottom: 15px !important;
+        display: flex !important;
+        justify-content: center;
+        align-items: center;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        margin-top: 35px;
+    }
+
+    .pathway-exchange-success-slider .slick-dots li {
+        margin: 0 4px;
+        width: 25px;
+        height: 3px;
+    }
+
+    .pathway-exchange-success-slider .slick-dots li button {
+        width: 25px;
+        height: 5px;
+        padding: 0;
+        color: transparent;
+        border: none;
+        background: transparent;
+        position: relative;
+    }
+
+    .pathway-exchange-success-slider .slick-dots li button:before {
+        content: '';
+        display: block;
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        border-radius: 4px;
+        background-color: transparent;
+        border: 1.5px solid #a3a3a3;
+        opacity: 1;
+        transition: all 0.3s ease;
+    }
+
+    .pathway-exchange-success-slider .slick-dots li.slick-active button:before {
+        background-color: #ffc107;
+        border-color: #ffc107;
+    }
+
+    /* Dynamic Sliding Dots Window for Partners 3D Slider */
+    .pathway-sliding-dots-window {
+        width: 231px; /* 7 visible dots * 33px */
+        max-width: 100%;
+        overflow: hidden;
+        margin: 35px auto 0 auto;
+        position: relative;
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+        padding: 6px 0;
+        box-sizing: content-box;
+        transition: width 0.3s ease;
+    }
+
+    .pathway-exchange-partners-slider .slick-dots {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        justify-content: flex-start !important;
+        align-items: center !important;
+        list-style: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        position: static !important;
+        width: max-content !important;
+        transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1) !important;
+        will-change: transform;
+    }
+
+    .pathway-exchange-partners-slider .slick-dots li {
+        display: inline-block !important;
+        flex: 0 0 25px !important;
+        width: 25px !important;
+        height: 5px !important;
+        margin: 0 4px !important;
+        padding: 0 !important;
+        box-sizing: border-box !important;
+        vertical-align: middle;
+    }
+
+    .pathway-exchange-partners-slider .slick-dots li button {
+        width: 25px !important;
+        height: 5px !important;
+        padding: 0 !important;
+        color: transparent !important;
+        border: none !important;
+        background: transparent !important;
+        position: relative !important;
+        cursor: pointer !important;
+        display: block !important;
+        outline: none !important;
+    }
+
+    .pathway-exchange-partners-slider .slick-dots li button:before {
+        content: '' !important;
+        display: block !important;
+        position: absolute !important;
+        top: 0 !important;
+        left: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+        border-radius: 4px !important;
+        background-color: transparent !important;
+        border: 1.5px solid #a3a3a3 !important;
+        opacity: 1 !important;
+        transition: all 0.3s ease !important;
+        box-sizing: border-box !important;
+    }
+
+    .pathway-exchange-partners-slider .slick-dots li.slick-active button:before {
+        background-color: #ffc107 !important;
+        border-color: #ffc107 !important;
+    }
+
+    @media (max-width: 575.98px) {
+        .pathway-sliding-dots-window {
+            width: 165px; /* 5 visible dots * 33px */
+        }
+    }
+
+
+.pathway-exchange-partners-card {
+    height: 550px;
+}
+
+/* ==========================================================================
+   RESPONSIVE — only the rules that touch this section's classes
+   (this section is only restructured up to 479px; no changes past that)
+   ========================================================================== */
+
+/* Extra Small Mobile: max-width 360px */
+@media screen and (max-width: 360px) {
+
+    .international-relations-mous-section .row {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch !important;
+        margin-left: 0;
+        margin-right: 0;
+        gap: 0 !important;
+    }
+
+    .international-relations-mous-section .col-lg-7,
+    .international-relations-mous-section .col-lg-5 {
+        display: contents;
+    }
+
+    .international-relations-mous-subtitle {
+        order: 1;
+        font-size: 14px;
+        text-align: center;
+        font-family: var(--font-figtree-bold);
+        font-weight: 700;
+    }
+
+    .international-relations-mous-title {
+        order: 2;
+        font-size: 32px;
+        line-height: 1.1;
+        text-align: center;
+        font-family: var(--font-polymath-bold);
+        font-weight: 700;
+    }
+
+    .international-relations-mous-desc {
+        order: 3;
+        font-size: 14px;
+        margin-bottom: 20px !important;
+        text-align: center;
+        font-family: var(--font-figtree-regular);
+        font-weight: 400;
+    }
+
+    .international-relations-mous-section .col-lg-5 img {
+        order: 4;
+        width: 100%;
+        margin-top: 10px;
+        margin-bottom: 30px;
+    }
+
+    .international-relations-mous-card {
+        order: 5;
+    }
+
+    .international-relations-mous-card-title {
+        font-size: 24px;
+        font-family: var(--font-figtree-bold);
+        font-weight: 700;
+    }
+
+    .international-relations-mous-card-desc {
+        font-size: 14px;
+        font-family: var(--font-figtree-regular);
+        font-weight: 400;
+    }
+
+    .international-relations-mous-btn {
+        font-size: 14px;
+        padding: 12px 24px !important;
+        font-family: var(--font-figtree-bold);
+        font-weight: 700;
+    }
+
+    .international-relations-mous-section .container {
+        padding-bottom: 0 !important;
+    }
+
+    .pathway-exchange-partners-subtitle,
+    .pathway-exchange-partners-title,
+    .pathway-exchange-partners-desc {
+        text-align: center !important;
+        font-family: var(--font-figtree-regular);
+        font-weight: 400;
+    }
+
+    .pathway-exchange-partners-title {
+        font-size: 36px;
+        letter-spacing: 0 !important;
+        font-family: var(--font-polymath-bold);
+        font-weight: 700;
+    }
+
+    .pathway-exchange-partners-subtitle {
+        font-size: 22px;
+        color: #5B5B5B;
+        font-family: var(--font-figtree-bold);
+        font-weight: 700;
+    }
+
+    .pathway-exchange-partners-slider-wrapper::before,
+    .pathway-exchange-partners-slider-wrapper::after {
+
+        display: none;
+    }
+
+    .pathway-exchange-partners-card {
+        height: 400px;
+    }
+
+    .pathway-exchange-partners-slide {
+        margin: 0 5px !important;
+    }
+
+    .pathway-exchange-partners-slide:not(.slick-active) {
+        transform: scale(0.85) translateX(40px) !important;
+    }
+
+    .pathway-exchange-partners-slide.slick-center~.pathway-exchange-partners-slide:not(.slick-active) {
+        transform: scale(0.85) translateX(-40px) !important;
+    }
+}
+
+/* 361px to 479px */
+@media screen and (min-width: 361px) and (max-width: 479px) {
+	
+	.pathway-exchange-partners-slider{
+		padding: 10px 0 40px 0px;
+	}
+	
+	.slick-dotted.slick-slider{
+		margin-bottom: 10px;
+	}
+	
+	.pathway-exchange-partners-desc{
+		    margin-bottom: 20px !important;
+
+	}
+
+    .international-relations-mous-section .row {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch !important;
+        margin-left: 0;
+        margin-right: 0;
+        gap: 0 !important;
+    }
+
+    .international-relations-mous-section .col-lg-7,
+    .international-relations-mous-section .col-lg-5 {
+        display: contents;
+    }
+
+    .international-relations-mous-subtitle {
+        order: 1;
+        font-size: 14px;
+        text-align: center;
+        font-family: var(--font-figtree-bold);
+        font-weight: 700;
+    }
+
+    .international-relations-mous-title {
+        order: 2;
+        font-size: 32px;
+        line-height: 1.1;
+        text-align: center;
+        font-family: var(--font-polymath-bold);
+        font-weight: 700;
+    }
+
+    .international-relations-mous-desc {
+        order: 3;
+        font-size: 14px;
+        margin-bottom: 20px !important;
+        text-align: center;
+        font-family: var(--font-figtree-regular);
+        font-weight: 400;
+    }
+
+    .international-relations-mous-section .col-lg-5 img {
+        order: 4;
+        width: 100%;
+        margin-top: 10px;
+        margin-bottom: 30px;
+    }
+
+    .international-relations-mous-card {
+        order: 5;
+    }
+
+    .international-relations-mous-card-title {
+        font-size: 24px;
+        font-family: var(--font-figtree-bold);
+        font-weight: 700;
+    }
+
+    .international-relations-mous-card-desc {
+        font-size: 14px;
+        font-family: var(--font-figtree-regular);
+        font-weight: 400;
+    }
+
+    .international-relations-mous-btn {
+        font-size: 14px;
+        padding: 12px 24px !important;
+        font-family: var(--font-figtree-bold);
+        font-weight: 700;
+    }
+
+    .international-relations-mous-section .container {
+        padding-bottom: 0 !important;
+    }
+
+    .pathway-exchange-partners-subtitle,
+    .pathway-exchange-partners-title,
+    .pathway-exchange-partners-desc {
+        text-align: center !important;
+        font-family: var(--font-figtree-regular);
+        font-weight: 400;
+    }
+
+    .pathway-exchange-partners-title {
+        font-size: 36px;
+        letter-spacing: 0 !important;
+        font-family: var(--font-polymath-bold);
+        font-weight: 700;
+    }
+
+    .pathway-exchange-partners-subtitle {
+        font-size: 22px;
+        color: #5B5B5B;
+        font-family: var(--font-figtree-bold);
+        font-weight: 700;
+    }
+
+    .pathway-exchange-partners-slider-wrapper::before,
+    .pathway-exchange-partners-slider-wrapper::after {
+        display: none;
+    }
+
+    .pathway-exchange-partners-card {
+        height: 400px;
+    }
+
+    .pathway-exchange-partners-slide {
+        margin: 0 5px !important;
+    }
+
+    .pathway-exchange-partners-slide:not(.slick-active) {
+        transform: scale(0.85) translateX(40px) !important;
+    }
+
+    .pathway-exchange-partners-slide.slick-center~.pathway-exchange-partners-slide:not(.slick-active) {
+        transform: scale(0.85) translateX(-40px) !important;
+    }
+}
+
+/* 480px to 575px */
+@media screen and (min-width: 480px) and (max-width: 575px) {
+
+    .international-relations-mous-section .row {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch !important;
+        margin-left: 0;
+        margin-right: 0;
+        gap: 0 !important;
+    }
+
+    .international-relations-mous-section .col-lg-7,
+    .international-relations-mous-section .col-lg-5 {
+        display: contents;
+    }
+
+    .international-relations-mous-subtitle {
+        order: 1;
+        font-size: 14px;
+        text-align: center;
+        font-family: var(--font-figtree-bold);
+        font-weight: 700;
+    }
+
+    .international-relations-mous-title {
+        order: 2;
+        font-size: 32px;
+        line-height: 1.1;
+        text-align: center;
+        font-family: var(--font-polymath-bold);
+        font-weight: 700;
+    }
+
+    .international-relations-mous-desc {
+        order: 3;
+        font-size: 14px;
+        margin-bottom: 20px !important;
+        text-align: center;
+        font-family: var(--font-figtree-regular);
+        font-weight: 400;
+    }
+
+    .international-relations-mous-section .col-lg-5 img {
+        order: 4;
+        width: 100%;
+        margin-top: 10px;
+        margin-bottom: 30px;
+    }
+
+    .international-relations-mous-card {
+        order: 5;
+    }
+
+    .international-relations-mous-card-title {
+        font-size: 24px;
+        font-family: var(--font-figtree-bold);
+        font-weight: 700;
+    }
+
+    .international-relations-mous-card-desc {
+        font-size: 14px;
+        font-family: var(--font-figtree-regular);
+        font-weight: 400;
+    }
+
+    .international-relations-mous-btn {
+        font-size: 14px;
+        padding: 12px 24px !important;
+        font-family: var(--font-figtree-bold);
+        font-weight: 700;
+    }
+
+    .international-relations-mous-section .container {
+        padding-bottom: 0 !important;
+    }
+
+    .pathway-exchange-partners-subtitle,
+    .pathway-exchange-partners-title,
+    .pathway-exchange-partners-desc {
+        text-align: center !important;
+        font-family: var(--font-figtree-regular);
+        font-weight: 400;
+    }
+
+    .pathway-exchange-partners-title {
+        font-size: 36px;
+        letter-spacing: 0 !important;
+        font-family: var(--font-polymath-bold);
+        font-weight: 700;
+    }
+
+    .pathway-exchange-partners-subtitle {
+        font-size: 22px;
+        color: #5B5B5B;
+        font-family: var(--font-figtree-bold);
+        font-weight: 700;
+    }
+
+    .pathway-exchange-partners-slider-wrapper::before,
+    .pathway-exchange-partners-slider-wrapper::after {
+        display: none;
+    }
+
+    .pathway-exchange-partners-card {
+        height: 400px;
+    }
+
+    .pathway-exchange-partners-slide {
+        margin: 0 5px !important;
+    }
+
+    .pathway-exchange-partners-slide:not(.slick-active) {
+        transform: scale(0.85) translateX(40px) !important;
+    }
+
+    .pathway-exchange-partners-slide.slick-center~.pathway-exchange-partners-slide:not(.slick-active) {
+        transform: scale(0.85) translateX(-40px) !important;
+    }
+}
+
+/* Tablet / Small Tablet: 576px to 767px */
+@media screen and (min-width: 576px) and (max-width: 767px) {
+
+    .international-relations-mous-section .row {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch !important;
+        margin-left: 0;
+        margin-right: 0;
+        gap: 0 !important;
+    }
+
+    .international-relations-mous-section .col-lg-7,
+    .international-relations-mous-section .col-lg-5 {
+        display: contents;
+    }
+
+    .international-relations-mous-subtitle {
+        order: 1;
+        font-size: 16px;
+        text-align: center;
+        font-family: var(--font-figtree-bold);
+        font-weight: 700;
+    }
+
+    .international-relations-mous-title {
+        order: 2;
+        font-size: 40px;
+        line-height: 1.1;
+        text-align: center;
+        font-family: var(--font-polymath-bold);
+        font-weight: 700;
+    }
+
+    .international-relations-mous-desc {
+        order: 3;
+        font-size: 16px;
+        margin-bottom: 20px !important;
+        text-align: center;
+        font-family: var(--font-figtree-regular);
+        font-weight: 400;
+    }
+
+    .international-relations-mous-section .col-lg-5 img {
+        order: 4;
+        width: 100%;
+        margin-top: 10px;
+        margin-bottom: 30px;
+    }
+
+    .international-relations-mous-card {
+        order: 5;
+    }
+
+    .international-relations-mous-card-title {
+        font-size: 28px;
+        font-family: var(--font-figtree-bold);
+        font-weight: 700;
+    }
+
+    .international-relations-mous-card-desc {
+        font-size: 16px;
+        font-family: var(--font-figtree-regular);
+        font-weight: 400;
+    }
+
+    .international-relations-mous-btn {
+        font-size: 16px;
+        padding: 12px 24px !important;
+        font-family: var(--font-figtree-bold);
+        font-weight: 700;
+    }
+
+    .international-relations-mous-section .container {
+        padding-bottom: 0 !important;
+    }
+
+    .pathway-exchange-partners-subtitle,
+    .pathway-exchange-partners-title,
+    .pathway-exchange-partners-desc {
+        text-align: center !important;
+        font-family: var(--font-figtree-regular);
+        font-weight: 400;
+    }
+
+    .pathway-exchange-partners-title {
+        font-size: 44px;
+        letter-spacing: 0 !important;
+        font-family: var(--font-polymath-bold);
+        font-weight: 700;
+    }
+
+    .pathway-exchange-partners-subtitle {
+        font-size: 24px;
+        color: #5B5B5B;
+        font-family: var(--font-figtree-bold);
+        font-weight: 700;
+    }
+
+    .pathway-exchange-partners-slider-wrapper::before,
+    .pathway-exchange-partners-slider-wrapper::after {
+        display: none;
+    }
+
+    .pathway-exchange-partners-card {
+        height: 450px;
+    }
+
+    .pathway-exchange-partners-slide {
+        margin: 0 5px !important;
+    }
+
+    .pathway-exchange-partners-slide:not(.slick-active) {
+        transform: scale(0.85) translateX(40px) !important;
+    }
+
+    .pathway-exchange-partners-slide.slick-center~.pathway-exchange-partners-slide:not(.slick-active) {
+        transform: scale(0.85) translateX(-40px) !important;
+    }
+}
+
+/* Medium Tablet: 768px to 991px */
+@media screen and (min-width: 768px) and (max-width: 991px) {
+
+    .international-relations-mous-section .row {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch !important;
+        margin-left: 0;
+        margin-right: 0;
+        gap: 0 !important;
+    }
+
+    .international-relations-mous-section .col-lg-7,
+    .international-relations-mous-section .col-lg-5 {
+        display: contents;
+    }
+
+    .international-relations-mous-subtitle {
+        order: 1;
+        font-size: 18px;
+        text-align: center;
+        font-family: var(--font-figtree-bold);
+        font-weight: 700;
+    }
+
+    .international-relations-mous-title {
+        order: 2;
+        font-size: 48px;
+        line-height: 1.1;
+        text-align: center;
+        font-family: var(--font-polymath-bold);
+        font-weight: 700;
+    }
+
+    .international-relations-mous-desc {
+        order: 3;
+        font-size: 18px;
+        margin-bottom: 20px !important;
+        text-align: center;
+        font-family: var(--font-figtree-regular);
+        font-weight: 400;
+    }
+
+    .international-relations-mous-section .col-lg-5 img {
+        order: 4;
+        width: 100%;
+        margin-top: 10px;
+        margin-bottom: 30px;
+    }
+
+    .international-relations-mous-card {
+        order: 5;
+    }
+
+    .international-relations-mous-card-title {
+        font-size: 32px;
+        font-family: var(--font-figtree-bold);
+        font-weight: 700;
+    }
+
+    .international-relations-mous-card-desc {
+        font-size: 18px;
+        font-family: var(--font-figtree-regular);
+        font-weight: 400;
+    }
+
+    .international-relations-mous-btn {
+        font-size: 18px;
+        padding: 12px 24px !important;
+        font-family: var(--font-figtree-bold);
+        font-weight: 700;
+    }
+
+    .international-relations-mous-section .container {
+        padding-bottom: 0 !important;
+    }
+
+    .pathway-exchange-partners-subtitle,
+    .pathway-exchange-partners-title,
+    .pathway-exchange-partners-desc {
+        text-align: center !important;
+        font-family: var(--font-figtree-regular);
+        font-weight: 400;
+    }
+
+    .pathway-exchange-partners-title {
+        font-size: 52px;
+        letter-spacing: 0 !important;
+        font-family: var(--font-polymath-bold);
+        font-weight: 700;
+    }
+
+    .pathway-exchange-partners-subtitle {
+        font-size: 26px;
+        color: #5B5B5B;
+        font-family: var(--font-figtree-bold);
+        font-weight: 700;
+    }
+
+    .pathway-exchange-partners-slider-wrapper::before,
+    .pathway-exchange-partners-slider-wrapper::after {
+        display: none;
+    }
+
+    .pathway-exchange-partners-card {
+        height: 800px;
+    }
+
+    .pathway-exchange-partners-slide {
+        margin: 0 5px !important;
+    }
+
+    .pathway-exchange-partners-slide:not(.slick-active) {
+        transform: scale(0.85) translateX(40px) !important;
+    }
+
+    .pathway-exchange-partners-slide.slick-center~.pathway-exchange-partners-slide:not(.slick-active) {
+        transform: scale(0.85) translateX(-40px) !important;
+    }
+
+    .pathway-exchange-partners-overlay .badge {
+        font-size: 24px;
+        font-family: var(--font-figtree-bold);
+        font-weight: 700;
+    }
+
+    .pathway-exchange-partners-overlay h4 {
+        font-size: 35px;
+        font-family: var(--font-figtree-bold);
+        font-weight: 700;
+    }
+}
+
+/* Large Desktop: 992px to 1199px */
+@media screen and (min-width: 992px) and (max-width: 1199px) {
+    .pathway-exchange-partners-slide:not(.slick-active) {
+        transform: scale(0.7) translateX(30px) !important;
+    }
+
+    .pathway-exchange-partners-slide.slick-center ~ .pathway-exchange-partners-slide:not(.slick-active) {
+        transform: scale(0.7) translateX(-30px) !important;
+    }
+}
+
+@media screen and (min-width: 1800px){
+      .pathway-exchange-partners-card {
+        height: 800px;
+    }
+}
+
+
+js file : 
+
+/**
+ * Parul University CIRR - Pathway & Exchange Hero Section
+ * Smooth anchor scrolling only (No hover/motion animations)
+ * Prefix: pu-cirr-
+ */
+
+document.addEventListener('DOMContentLoaded', () => {
+    const heroSection = document.getElementById('pu-cirr-hero');
+
+    if (!heroSection) return;
+
+    // Smooth scroll for anchor buttons
+    const heroButtons = heroSection.querySelectorAll('a.pu-cirr-btn[href^="#"]');
+
+    heroButtons.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            const targetId = btn.getAttribute('href');
+
+            if (targetId && targetId !== '#') {
+                const targetElement = document.querySelector(targetId);
+
+                if (targetElement) {
+                    e.preventDefault();
+
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            }
+        });
+    });
+});
+
+
+$(document).ready(function () {
+
+    // =========================================================
+    // Reusable function to initialize slick slider with
+    // progress bar and custom navigation
+    // =========================================================
+    function setupSlickWithProgress(
+        $slider,
+        $progressBar,
+        $prev,
+        $next,
+        slickConfig,
+        sliderType
+    ) {
+
+        if (!$slider.length) return;
+
+
+        // =====================================================
+        // Special check for Inbound Slider
+        // Display as grid if 3 or fewer cards
+        // =====================================================
+        if (sliderType === 'inbound') {
+
+            var slideCount = $slider
+                .children('.student-mobility-slide')
+                .length;
+
+            if (slideCount <= 3) {
+
+                $slider
+                    .addClass('row g-4')
+                    .removeClass('student-mobility-inbound-slider');
+
+                $slider
+                    .find('.student-mobility-slide')
+                    .addClass('col-lg-4 col-md-6')
+                    .removeClass('px-2 student-mobility-slide');
+
+                $slider
+                    .siblings('.student-mobility-slider-controls')
+                    .removeClass('d-flex')
+                    .addClass('d-none');
+
+                return;
+            }
+        }
+
+
+        // =====================================================
+        // Special check for Students Grid Slider
+        // Display as static grid if 8 or fewer cards
+        // =====================================================
+        if (sliderType === 'students' || sliderType === 'abroad') {
+
+            var slideClass =
+                sliderType === 'students'
+                    ? '.student-mobility-students-slide'
+                    : '.student-mobility-abroad-slide';
+
+            var sliderClass =
+                sliderType === 'students'
+                    ? 'student-mobility-students-slider'
+                    : 'student-mobility-abroad-slider';
+
+            var studentSlideCount = $slider
+                .children(slideClass)
+                .length;
+
+            if (studentSlideCount <= 8 && window.innerWidth >= 992) {
+
+                $slider
+                    .addClass('row g-4')
+                    .removeClass(sliderClass);
+
+                $slider
+                    .find(slideClass)
+                    .addClass('col-lg-4 col-md-6 col-sm-6')
+                    .removeClass(
+                        'px-2 mb-4 ' + slideClass.substring(1)
+                    );
+
+                $slider
+                    .siblings('.student-mobility-slider-controls')
+                    .removeClass('d-flex')
+                    .addClass('d-none');
+
+                return;
+            }
+        }
+
+
+        // =====================================================
+        // Special check for Outbound Slider
+        // Display as grid if 3 or fewer cards
+        // =====================================================
+        if (sliderType === 'outbound') {
+
+            var outboundSlideCount = $slider
+                .children('.student-mobility-outbound-slide')
+                .length;
+
+            if (outboundSlideCount <= 3 && window.innerWidth >= 992) {
+
+                $slider
+                    .addClass('row g-4')
+                    .removeClass('student-mobility-outbound-slider');
+
+                $slider
+                    .find('.student-mobility-outbound-slide')
+                    .addClass('col-lg-4 col-md-6')
+                    .removeClass(
+                        'px-2 mb-4 student-mobility-outbound-slide'
+                    );
+
+                $slider
+                    .siblings('.student-mobility-slider-controls')
+                    .removeClass('d-flex')
+                    .addClass('d-none');
+
+                return;
+            }
+        }
+
+
+        // =====================================================
+        // Special check for Value Slider
+        // Display as grid if 4 or fewer cards
+        // =====================================================
+        if (
+            sliderType === 'value' ||
+            sliderType === 'research-partners' ||
+            sliderType === 'pathway-value'
+        ) {
+
+            var slideClass =
+                sliderType === 'value'
+                    ? '.student-mobility-value-slide'
+                    : (
+                        sliderType === 'pathway-value'
+                            ? '.pathway-exchange-value-slide'
+                            : '.research-mobility-partner-slide'
+                    );
+
+            var sliderClass =
+                sliderType === 'value'
+                    ? 'student-mobility-value-slider'
+                    : (
+                        sliderType === 'pathway-value'
+                            ? 'pathway-exchange-value-slider'
+                            : 'research-mobility-partners-slider'
+                    );
+
+            var valueSlideCount = $slider
+                .children(slideClass)
+                .length;
+
+            if (valueSlideCount <= 4 && window.innerWidth >= 992) {
+
+                $slider
+                    .addClass('row g-4')
+                    .removeClass(sliderClass);
+
+                $slider
+                    .find(slideClass)
+                    .addClass('col-lg-3 col-md-6')
+                    .removeClass(
+                        'px-2 mb-4 ' + slideClass.substring(1)
+                    );
+
+                $slider
+                    .siblings(
+                        '.student-mobility-slider-controls, ' +
+                        '.research-mobility-slider-controls, ' +
+                        '.pathway-exchange-value-slider-controls'
+                    )
+                    .removeClass('d-flex')
+                    .addClass('d-none');
+
+                return;
+            }
+        }
+
+
+        // =====================================================
+        // Special check for Other Projects Slider
+        // Display as grid if 3 or fewer cards
+        // =====================================================
+        if (sliderType === 'other-projects') {
+
+            var otherSlideCount = $slider
+                .children('.research-mobility-other-slide')
+                .length;
+
+            if (otherSlideCount <= 3 && window.innerWidth >= 992) {
+
+                $slider
+                    .addClass('row g-4')
+                    .removeClass(
+                        'research-mobility-other-slider mx-n2'
+                    );
+
+                $slider
+                    .find('.research-mobility-other-slide')
+                    .addClass('col-lg-4 col-md-6')
+                    .removeClass(
+                        'px-2 mb-4 research-mobility-other-slide'
+                    );
+
+                $slider
+                    .siblings('.research-mobility-other-controls')
+                    .removeClass('d-flex')
+                    .addClass('d-none');
+
+                return;
+            }
+        }
+
+
+        // =====================================================
+        // Special check for Staff Mobility Slider
+        // Display as grid if 3 or fewer cards
+        // =====================================================
+        if (sliderType === 'staff-mobility') {
+
+            var staffSlideCount = $slider
+                .children('.staff-mobility-slide')
+                .length;
+
+            if (staffSlideCount <= 3 && window.innerWidth >= 992) {
+
+                $slider
+                    .addClass('row g-4')
+                    .removeClass(
+                        'staff-mobility-slider mx-n2'
+                    );
+
+                $slider
+                    .find('.staff-mobility-slide')
+                    .addClass('col-lg-4 col-md-6')
+                    .removeClass(
+                        'px-2 mb-4 staff-mobility-slide'
+                    );
+
+                $slider
+                    .siblings('.staff-mobility-controls')
+                    .removeClass('d-flex')
+                    .addClass('d-none');
+
+                return;
+            }
+        }
+
+
+        // =====================================================
+        // Special check for Gateway Slider
+        // Display as grid if 3 or fewer cards
+        // =====================================================
+        if (sliderType === 'gateway') {
+
+            var gatewaySlideCount = $slider
+                .children()
+                .length;
+
+            if (gatewaySlideCount <= 3 && window.innerWidth >= 992) {
+
+                $slider
+                    .addClass('row g-4')
+                    .removeClass(
+                        'pathway-exchange-gateway-slider mx-n3'
+                    );
+
+                $slider
+                    .children()
+                    .addClass('col-lg-4 col-md-6')
+                    .removeClass('px-3 pb-2');
+
+                $slider
+                    .siblings('.pathway-exchange-gateway-controls')
+                    .removeClass('d-flex')
+                    .addClass('d-none');
+
+                return;
+            }
+        }
+
+
+        // =====================================================
+        // Special check for Outbound Faculty / Team Grid
+        // Display as grid if 8 or fewer cards
+        // =====================================================
+        if (sliderType === 'outbound-faculty') {
+
+            var teamSlideCount = $slider
+                .children()
+                .length;
+
+            if (teamSlideCount <= 8 && window.innerWidth >= 992) {
+
+                if (
+                    $slider.hasClass(
+                        'staff-mobility-faculty-slider'
+                    )
+                ) {
+
+                    $slider
+                        .addClass('row g-4')
+                        .removeClass(
+                            'staff-mobility-faculty-slider'
+                        );
+
+                    $slider
+                        .siblings(
+                            '.staff-mobility-faculty-controls'
+                        )
+                        .removeClass('d-flex')
+                        .addClass('d-none');
+
+                } else if (
+                    $slider.hasClass(
+                        'international-relations-team-slider'
+                    )
+                ) {
+
+                    $slider
+                        .addClass('row g-4')
+                        .removeClass(
+                            'international-relations-team-slider'
+                        );
+
+                    $slider
+                        .siblings(
+                            '.international-relations-team-controls'
+                        )
+                        .removeClass('d-flex')
+                        .addClass('d-none');
+                }
+
+                $slider
+                    .children()
+                    .addClass(
+                        'col-xl-3 col-lg-4 col-md-6'
+                    )
+                    .removeClass('px-2 mb-4');
+
+                return;
+            }
+        }
+
+
+        // =====================================================
+        // Progress Bar Function
+        // =====================================================
+        function updateProgress(slick, currentSlide) {
+
+            var progress = 0;
+
+
+            // Helper to get current responsive setting
+            function getSetting(key, defaultValue) {
+
+                var value = slick.options
+                    ? slick.options[key]
+                    : defaultValue;
+
+                if (slick.activeBreakpoint) {
+
+                    var responsiveSettings =
+                        slick.options.responsive.find(
+                            function (r) {
+                                return r.breakpoint ===
+                                    slick.activeBreakpoint;
+                            }
+                        );
+
+                    if (
+                        responsiveSettings &&
+                        responsiveSettings.settings[key] !== undefined
+                    ) {
+
+                        value =
+                            responsiveSettings.settings[key];
+                    }
+                }
+
+                return value;
+            }
+
+
+            // Standard sliders
+            if (
+                sliderType === 'inbound' ||
+                sliderType === 'outbound' ||
+                sliderType === 'value' ||
+                sliderType === 'research-partners' ||
+                sliderType === 'other-projects' ||
+                sliderType === 'staff-mobility' ||
+                sliderType === 'gateway' ||
+                sliderType === 'pathway-value'
+            ) {
+
+                var slidesToShow = getSetting(
+                    'slidesToShow',
+                    (
+                        sliderType === 'value' ||
+                        sliderType === 'research-partners' ||
+                        sliderType === 'pathway-value'
+                    )
+                        ? 4
+                        : 3
+                );
+
+                var totalSteps = Math.max(
+                    slick.slideCount -
+                    slidesToShow +
+                    1,
+                    1
+                );
+
+                progress =
+                    ((currentSlide + 1) /
+                        totalSteps) *
+                    100;
+
+            } else if (
+                sliderType === 'students' ||
+                sliderType === 'abroad' ||
+                sliderType === 'outbound-faculty'
+            ) {
+
+                var totalSteps = Math.ceil(
+                    slick.slideCount /
+                    getSetting('slidesToShow', 3)
+                );
+
+                progress =
+                    ((Math.floor(
+                        currentSlide /
+                        getSetting('slidesToShow', 3)
+                    ) + 1) /
+                        totalSteps) *
+                    100;
+            }
+
+            progress = Math.min(
+                Math.max(progress, 0),
+                100
+            );
+
+            $progressBar.css(
+                'width',
+                progress + '%'
+            );
+        }
+
+
+        // =====================================================
+        // Slick Events
+        // =====================================================
+        $slider.on(
+            'init',
+            function (event, slick) {
+                updateProgress(slick, 0);
+            }
+        );
+
+        $slider.on(
+            'beforeChange',
+            function (
+                event,
+                slick,
+                currentSlide,
+                nextSlide
+            ) {
+                updateProgress(
+                    slick,
+                    nextSlide
+                );
+            }
+        );
+
+
+        // =====================================================
+        // Attach custom controls
+        // =====================================================
+        slickConfig.prevArrow = $prev;
+        slickConfig.nextArrow = $next;
+
+
+        // =====================================================
+        // Initialize Slick
+        // =====================================================
+        $slider.slick(slickConfig);
+    }
+
+
+    // =========================================================
+    // 1. Inbound Student Mobility Slider
+    // =========================================================
+    setupSlickWithProgress(
+        $('.student-mobility-inbound-slider'),
+        $('.student-mobility-progress-bar'),
+        $('.student-mobility-prev'),
+        $('.student-mobility-next'),
+        {
+            slidesToShow: 3,
+            slidesToScroll: 1,
+            infinite: false,
+            arrows: true,
+            responsive: [
+                {
+                    breakpoint: 1200,
+                    settings: {
+                        slidesToShow: 2
+                    }
+                },
+                {
+                    breakpoint: 992,
+                    settings: {
+                        slidesToShow: 2
+                    }
+                },
+                {
+                    breakpoint: 768,
+                    settings: {
+                        slidesToShow: 1
+                    }
+                }
+            ]
+        },
+        'inbound'
+    );
+
+
+    // =========================================================
+    // 2. International Students Grid Slider
+    // =========================================================
+    setupSlickWithProgress(
+        $('.student-mobility-students-slider'),
+        $('.student-mobility-students-progress-bar'),
+        $('.student-mobility-students-prev'),
+        $('.student-mobility-students-next'),
+        {
+            rows: 2,
+            slidesToShow: 3,
+            slidesToScroll: 3,
+            infinite: false,
+            arrows: true,
+            responsive: [
+                {
+                    breakpoint: 992,
+                    settings: {
+                        rows: 2,
+                        slidesToShow: 2,
+                        slidesToScroll: 2
+                    }
+                },
+                {
+                    breakpoint: 768,
+                    settings: {
+                        rows: 1,
+                        slidesToShow: 1,
+                        slidesToScroll: 1
+                    }
+                }
+            ]
+        },
+        'students'
+    );
+
+
+    // =========================================================
+    // 3. Outbound Track Record Slider
+    // =========================================================
+    setupSlickWithProgress(
+        $('.student-mobility-outbound-slider'),
+        $('.student-mobility-outbound-progress-bar'),
+        $('.student-mobility-outbound-prev'),
+        $('.student-mobility-outbound-next'),
+        {
+            slidesToShow: 3,
+            slidesToScroll: 1,
+            infinite: false,
+            arrows: true,
+            responsive: [
+                {
+                    breakpoint: 1200,
+                    settings: {
+                        slidesToShow: 2
+                    }
+                },
+                {
+                    breakpoint: 992,
+                    settings: {
+                        slidesToShow: 2
+                    }
+                },
+                {
+                    breakpoint: 768,
+                    settings: {
+                        slidesToShow: 1
+                    }
+                }
+            ]
+        },
+        'outbound'
+    );
+
+
+    // =========================================================
+    // 4. Abroad Students Grid Slider
+    // =========================================================
+    setupSlickWithProgress(
+        $('.student-mobility-abroad-slider'),
+        $('.student-mobility-abroad-progress-bar'),
+        $('.student-mobility-abroad-prev'),
+        $('.student-mobility-abroad-next'),
+        {
+            rows: 2,
+            slidesToShow: 3,
+            slidesToScroll: 3,
+            infinite: false,
+            arrows: true,
+            responsive: [
+                {
+                    breakpoint: 992,
+                    settings: {
+                        rows: 2,
+                        slidesToShow: 2,
+                        slidesToScroll: 2
+                    }
+                },
+                {
+                    breakpoint: 768,
+                    settings: {
+                        rows: 2,
+                        slidesToShow: 1,
+                        slidesToScroll: 1
+                    }
+                }
+            ]
+        },
+        'abroad'
+    );
+
+
+    // =========================================================
+    // 5. Value of Mobility Slider
+    // =========================================================
+    setupSlickWithProgress(
+        $('.student-mobility-value-slider'),
+        $('.student-mobility-value-progress-bar'),
+        $('.student-mobility-value-prev'),
+        $('.student-mobility-value-next'),
+        {
+            slidesToShow: 4,
+            slidesToScroll: 1,
+            infinite: false,
+            arrows: true,
+            responsive: [
+                {
+                    breakpoint: 1200,
+                    settings: {
+                        slidesToShow: 3
+                    }
+                },
+                {
+                    breakpoint: 992,
+                    settings: {
+                        slidesToShow: 2
+                    }
+                },
+                {
+                    breakpoint: 768,
+                    settings: {
+                        slidesToShow: 1
+                    }
+                }
+            ]
+        },
+        'value'
+    );
+
+
+    // =========================================================
+    // 5b. Pathway Exchange Value of Mobility Slider
+    // =========================================================
+    setupSlickWithProgress(
+        $('.pathway-exchange-value-slider'),
+        $('.pathway-exchange-value-progress-bar'),
+        $('.pathway-exchange-value-prev'),
+        $('.pathway-exchange-value-next'),
+        {
+            slidesToShow: 4,
+            slidesToScroll: 1,
+            infinite: false,
+            arrows: true,
+            responsive: [
+                {
+                    breakpoint: 1200,
+                    settings: {
+                        slidesToShow: 3
+                    }
+                },
+                {
+                    breakpoint: 992,
+                    settings: {
+                        slidesToShow: 2
+                    }
+                },
+                {
+                    breakpoint: 768,
+                    settings: {
+                        slidesToShow: 1
+                    }
+                }
+            ]
+        },
+        'pathway-value'
+    );
+
+
+    // =========================================================
+    // 6. Research Mobility Partners Slider
+    // =========================================================
+    setupSlickWithProgress(
+        $('.research-mobility-partners-slider'),
+        $('.research-mobility-partners-progress-bar'),
+        $('.research-mobility-partners-prev'),
+        $('.research-mobility-partners-next'),
+        {
+            slidesToShow: 4,
+            slidesToScroll: 1,
+            infinite: false,
+            arrows: true,
+            responsive: [
+                {
+                    breakpoint: 1200,
+                    settings: {
+                        slidesToShow: 3
+                    }
+                },
+                {
+                    breakpoint: 992,
+                    settings: {
+                        slidesToShow: 2
+                    }
+                },
+                {
+                    breakpoint: 768,
+                    settings: {
+                        slidesToShow: 1
+                    }
+                }
+            ]
+        },
+        'research-partners'
+    );
+
+
+    // =========================================================
+    // 7. Research Mobility Other Projects Slider
+    // =========================================================
+    setupSlickWithProgress(
+        $('.research-mobility-other-slider'),
+        $('.research-mobility-other-progress-bar'),
+        $('.research-mobility-other-prev'),
+        $('.research-mobility-other-next'),
+        {
+            slidesToShow: 3,
+            slidesToScroll: 1,
+            infinite: false,
+            arrows: true,
+            dots: false,
+
+            responsive: [
+                {
+                    breakpoint: 992,
+                    settings: {
+                        slidesToShow: 2,
+                        slidesToScroll: 1
+                    }
+                },
+                {
+                    breakpoint: 768,
+                    settings: {
+                        slidesToShow: 1,
+                        slidesToScroll: 1
+                    }
+                }
+            ]
+        },
+        'other-projects'
+    );
+
+
+    // =========================================================
+    // 8. Staff Mobility Slider
+    // =========================================================
+    setupSlickWithProgress(
+        $('.staff-mobility-slider'),
+        $('.staff-mobility-progress-bar'),
+        $('.staff-mobility-prev'),
+        $('.staff-mobility-next'),
+        {
+            slidesToShow: 3,
+            slidesToScroll: 1,
+            infinite: false,
+            arrows: true,
+            responsive: [
+                {
+                    breakpoint: 1200,
+                    settings: {
+                        slidesToShow: 2
+                    }
+                },
+                {
+                    breakpoint: 992,
+                    settings: {
+                        slidesToShow: 2
+                    }
+                },
+                {
+                    breakpoint: 768,
+                    settings: {
+                        slidesToShow: 1
+                    }
+                }
+            ]
+        },
+        'staff-mobility'
+    );
+
+
+    // =========================================================
+    // 9. Outbound Faculty Slider
+    // =========================================================
+    setupSlickWithProgress(
+        $('.staff-mobility-faculty-slider'),
+        $('.staff-mobility-faculty-progress-bar'),
+        $('.staff-mobility-faculty-prev'),
+        $('.staff-mobility-faculty-next'),
+        {
+            rows: 2,
+            slidesToShow: 3,
+            slidesToScroll: 3,
+            infinite: false,
+            arrows: true,
+            responsive: [
+                {
+                    breakpoint: 992,
+                    settings: {
+                        rows: 2,
+                        slidesToShow: 2,
+                        slidesToScroll: 2
+                    }
+                },
+                {
+                    breakpoint: 768,
+                    settings: {
+                        rows: 1,
+                        slidesToShow: 1,
+                        slidesToScroll: 1
+                    }
+                }
+            ]
+        },
+        'outbound-faculty'
+    );
+
+
+    // =========================================================
+    // 10. Student Voices Slider
+    // =========================================================
+    $('.international-relations-voices-slider, .pu-cirr-voices-slider')
+        .each(function () {
+
+            var $slider = $(this);
+
+            // Prevent double initialization
+            if ($slider.hasClass('slick-initialized')) {
+                return;
+            }
+
+            var slideCount = $slider.children().length;
+
+            $slider.slick({
+                slidesToShow: 3,
+                slidesToScroll: 1,
+                infinite: slideCount > 3,
+                arrows: false,
+
+                // Show dots on desktop only if more than 3 cards
+                dots: slideCount > 3,
+
+                autoplay: false,
+
+                responsive: [
+                    {
+                        breakpoint: 992,
+                        settings: {
+                            slidesToShow: 2,
+                            slidesToScroll: 1,
+                            dots: true
+                        }
+                    },
+                    {
+                        breakpoint: 768,
+                        settings: {
+                            slidesToShow: 1,
+                            slidesToScroll: 1,
+                            dots: true
+                        }
+                    }
+                ]
+            });
+        });
+
+
+    // =========================================================
+    // 11. Our Team Slider
+    // =========================================================
+    setupSlickWithProgress(
+        $('.international-relations-team-slider'),
+        $('.international-relations-team-progress-bar'),
+        $('.international-relations-team-prev'),
+        $('.international-relations-team-next'),
+        {
+            rows: 2,
+            slidesToShow: 3,
+            slidesToScroll: 3,
+            infinite: false,
+            arrows: true,
+            dots: false,
+            responsive: [
+                {
+                    breakpoint: 992,
+                    settings: {
+                        rows: 2,
+                        slidesToShow: 2,
+                        slidesToScroll: 2,
+                        dots: false
+                    }
+                },
+                {
+                    breakpoint: 768,
+                    settings: {
+                        rows: 1,
+                        slidesToShow: 1,
+                        slidesToScroll: 1,
+                        dots: false
+                    }
+                }
+            ]
+        },
+        'outbound-faculty'
+    );
+
+
+    // =========================================================
+    // 12. Student Success Stories (Video) Slider
+    // =========================================================
+
+    var $videoSlider = $('.international-relations-video-slider');
+
+    if ($videoSlider.length) {
+
+        $videoSlider.slick({
+            centerMode: true,
+            centerPadding: '17%',
+            slidesToShow: 1,
+            infinite: true,
+            arrows: false,
+            dots: true,
+            swipe: true,
+            draggable: true,
+            touchMove: true,
+            swipeToSlide: true,
+            touchThreshold: 10,
+
+            responsive: [
+                {
+                    breakpoint: 992,
+                    settings: {
+                        centerPadding: '10%'
+                    }
+                },
+                {
+                    breakpoint: 768,
+                    settings: {
+                        centerMode: false,
+                        centerPadding: '0',
+                        swipe: true,
+                        draggable: true,
+                        touchMove: true,
+                        swipeToSlide: true
+                    }
+                }
+            ]
+        });
+
+
+        // =====================================================
+        // Function to pause all YouTube videos
+        // =====================================================
+
+        function pauseAllVideos() {
+
+            $videoSlider.find('iframe').each(function () {
+
+                try {
+
+                    this.contentWindow.postMessage(
+                        JSON.stringify({
+                            event: 'command',
+                            func: 'pauseVideo',
+                            args: []
+                        }),
+                        '*'
+                    );
+
+                } catch (e) {}
+
+            });
+        }
+
+
+        // =====================================================
+        // Pause video on slide change
+        // =====================================================
+
+        $videoSlider.on(
+            'beforeChange',
+            function (event, slick, currentSlide, nextSlide) {
+
+                pauseAllVideos();
+
+            }
+        );
+
+
+        // =====================================================
+        // Mobile YouTube / Swipe Handling
+        // =====================================================
+
+        if (window.matchMedia('(max-width: 767.98px)').matches) {
+
+            $videoSlider
+                .find('.international-relations-video-card')
+                .each(function () {
+
+                    var $card = $(this);
+
+                    // Don't add layer twice
+                    if ($card.find('.international-relations-video-touch-layer').length) {
+                        return;
+                    }
+
+                    var $iframe = $card.find('iframe');
+
+                    if (!$iframe.length) {
+                        return;
+                    }
+
+                    // Create transparent touch layer
+                    var $touchLayer = $('<div>', {
+                        class: 'international-relations-video-touch-layer'
+                    });
+
+                    $card.append($touchLayer);
+
+
+                    var startX = 0;
+                    var startY = 0;
+                    var moved = false;
+
+
+                    // ---------------------------------------------
+                    // Touch Start
+                    // ---------------------------------------------
+
+                    $touchLayer.on('touchstart', function (e) {
+
+                        var touch = e.originalEvent.touches[0];
+
+                        startX = touch.clientX;
+                        startY = touch.clientY;
+                        moved = false;
+
+                    });
+
+
+                    // ---------------------------------------------
+                    // Touch Move
+                    // ---------------------------------------------
+
+                    $touchLayer.on('touchmove', function (e) {
+
+                        var touch = e.originalEvent.touches[0];
+
+                        var diffX = Math.abs(
+                            touch.clientX - startX
+                        );
+
+                        var diffY = Math.abs(
+                            touch.clientY - startY
+                        );
+
+                        /*
+                         * Horizontal movement means
+                         * user is trying to swipe slider.
+                         */
+                        if (diffX > 10 && diffX > diffY) {
+
+                            moved = true;
+
+                            // Temporarily hide layer so Slick
+                            // can receive the gesture
+                            $touchLayer.css(
+                                'pointer-events',
+                                'none'
+                            );
+
+                        }
+
+                    });
+
+
+                    // ---------------------------------------------
+                    // Touch End
+                    // ---------------------------------------------
+
+                    $touchLayer.on('touchend', function () {
+
+                        /*
+                         * If user simply tapped the video,
+                         * open/play the YouTube iframe.
+                         */
+                        if (!moved) {
+
+                            var iframe = $iframe[0];
+
+                            if (iframe && iframe.contentWindow) {
+
+                                iframe.contentWindow.postMessage(
+                                    JSON.stringify({
+                                        event: 'command',
+                                        func: 'playVideo',
+                                        args: []
+                                    }),
+                                    '*'
+                                );
+
+                            }
+
+                        }
+
+                        // Enable layer again after gesture
+                        setTimeout(function () {
+
+                            $touchLayer.css(
+                                'pointer-events',
+                                'auto'
+                            );
+
+                        }, 50);
+
+                    });
+
+                });
+        }
+
+
+        // =====================================================
+        // Pause video when section scrolls out of view
+        // =====================================================
+
+        if ('IntersectionObserver' in window) {
+
+            var videoSectionObserver =
+                new IntersectionObserver(
+                    function (entries) {
+
+                        entries.forEach(function (entry) {
+
+                            if (!entry.isIntersecting) {
+                                pauseAllVideos();
+                            }
+
+                        });
+
+                    },
+                    {
+                        threshold: 0.1
+                    }
+                );
+
+
+            var videoSection =
+                document.querySelector(
+                    '.international-relations-video-section'
+                );
+
+
+            if (videoSection) {
+
+                videoSectionObserver.observe(
+                    videoSection
+                );
+
+            }
+        }
+    }
+
+
+    // =========================================================
+    // 13. Pathway Exchange Gateway Slider
+    // =========================================================
+    setupSlickWithProgress(
+        $('.pathway-exchange-gateway-slider'),
+        $('.pathway-exchange-gateway-progress-bar'),
+        $('.pathway-exchange-gateway-prev'),
+        $('.pathway-exchange-gateway-next'),
+        {
+            slidesToShow: 3,
+            slidesToScroll: 1,
+            infinite: false,
+            arrows: true,
+            dots: false,
+            responsive: [
+                {
+                    breakpoint: 992,
+                    settings: {
+                        slidesToShow: 2
+                    }
+                },
+                {
+                    breakpoint: 768,
+                    settings: {
+                        slidesToShow: 1
+                    }
+                }
+            ]
+        },
+        'gateway'
+    );
+
+    // =========================================================
+    // 14. Pathway Exchange Partners Slider (with Dynamic Sliding Dots)
+    // =========================================================
+    var $partnersSlider = $('.pathway-exchange-partners-slider');
+
+    if ($partnersSlider.length) {
+        $partnersSlider.each(function () {
+            var $slider = $(this);
+
+            if ($slider.hasClass('slick-initialized')) {
+                return;
+            }
+
+            function updateSlidingDots(slick, targetSlide) {
+                var $dotsUl = $slider.find('.slick-dots');
+                if (!$dotsUl.length) {
+                    return;
+                }
+
+                var totalDots = (slick && slick.slideCount) ? slick.slideCount : $dotsUl.children('li').length;
+                var isMobile = $(window).width() < 576;
+                var visibleDots = isMobile ? 5 : 7;
+                var dotWidth = 33; // 25px width + 8px horizontal margin
+
+                if (totalDots <= visibleDots) {
+                    $dotsUl.css('transform', 'translateX(0px)');
+                    return;
+                }
+
+                var centerIndex = Math.floor(visibleDots / 2);
+                var offset = targetSlide - centerIndex;
+                var maxOffset = totalDots - visibleDots;
+
+                if (offset < 0) {
+                    offset = 0;
+                } else if (offset > maxOffset) {
+                    offset = maxOffset;
+                }
+
+                var translateX = -(offset * dotWidth);
+                $dotsUl.css({
+                    'transform': 'translateX(' + translateX + 'px)'
+                });
+            }
+
+            $slider.on('init', function (event, slick) {
+                var $dots = $slider.find('.slick-dots');
+                if ($dots.length && !$dots.parent().hasClass('pathway-sliding-dots-window')) {
+                    $dots.wrap('<div class="pathway-sliding-dots-window"></div>');
+                }
+                updateSlidingDots(slick, (slick && slick.currentSlide) ? slick.currentSlide : 0);
+            });
+
+            $slider.slick({
+                centerMode: true,
+                centerPadding: '150px',
+                slidesToShow: 3,
+                dots: true,
+                arrows: false,
+                infinite: true,
+                speed: 400,
+                responsive: [
+                    {
+                        breakpoint: 1200,
+                        settings: {
+                            centerPadding: '100px',
+                            slidesToShow: 3
+                        }
+                    },
+                    {
+                        breakpoint: 992,
+                        settings: {
+                            centerPadding: '60px',
+                            slidesToShow: 1
+                        }
+                    },
+                    {
+                        breakpoint: 768,
+                        settings: {
+                            centerPadding: '40px',
+                            slidesToShow: 1
+                        }
+                    }
+                ]
+            });
+
+            // Ensure wrap exists if init already fired synchronously
+            var $dots = $slider.find('.slick-dots');
+            if ($dots.length && !$dots.parent().hasClass('pathway-sliding-dots-window')) {
+                $dots.wrap('<div class="pathway-sliding-dots-window"></div>');
+                var slickObj = $slider.slick('getSlick');
+                if (slickObj) {
+                    updateSlidingDots(slickObj, $slider.slick('slickCurrentSlide') || 0);
+                }
+            }
+
+            $slider.on('beforeChange', function (event, slick, currentSlide, nextSlide) {
+                updateSlidingDots(slick, nextSlide);
+            });
+
+            $(window).on('resize.pathwayPartners orientationchange.pathwayPartners', function () {
+                if ($slider.hasClass('slick-initialized')) {
+                    var slick = $slider.slick('getSlick');
+                    var cur = $slider.slick('slickCurrentSlide') || 0;
+                    updateSlidingDots(slick, cur);
+                }
+            });
+        });
+    }
+
+
+    // =========================================================
+    // 15. Pathway Exchange Success Stories Slider
+    // =========================================================
+    $('.pathway-exchange-success-slider').each(function () {
+        var $slider = $(this);
+
+        if ($slider.hasClass('slick-initialized')) {
+            return;
+        }
+
+        var slideCount = $slider.children().length;
+
+        $slider.slick({
+            slidesToShow: 3,
+            slidesToScroll: 1,
+            dots: slideCount > 3,
+            arrows: false,
+            infinite: slideCount > 3,
+            autoplay: slideCount > 3,
+            autoplaySpeed: 3000,
+
+            responsive: [
+                {
+                    breakpoint: 992,
+                    settings: {
+                        slidesToShow: 2,
+                        slidesToScroll: 1,
+                        dots: slideCount > 2,
+                        infinite: slideCount > 2
+                    }
+                },
+                {
+                    breakpoint: 768,
+                    settings: {
+                        slidesToShow: 1,
+                        slidesToScroll: 1,
+                        dots: slideCount > 1,
+                        infinite: slideCount > 1
+                    }
+                }
+            ]
+        });
+    });
+
+
+
+    // =========================================================
+    // 16. Pathway Exchange Route Slider (Images & YouTube Videos)
+    // =========================================================
+    var $routeSlider =
+        $('.pathway-exchange-route-carousel');
+
+    var $routeProgress =
+        $('.pathway-exchange-route-progress-bar');
+
+
+    if ($routeSlider.length) {
+
+        // Function to pause all playing YouTube iframe videos
+        function pauseAllRouteVideos() {
+            $routeSlider.find('iframe').each(function () {
+                try {
+                    this.contentWindow.postMessage(
+                        JSON.stringify({
+                            event: 'command',
+                            func: 'pauseVideo',
+                            args: []
+                        }),
+                        '*'
+                    );
+                } catch (e) {}
+            });
+        }
+
+        $routeSlider.on(
+            'init reInit afterChange',
+            function (
+                event,
+                slick,
+                currentSlide
+            ) {
+
+                var i =
+                    (currentSlide
+                        ? currentSlide
+                        : 0
+                    ) + 1;
+
+                var calc =
+                    (i / slick.slideCount) * 100;
+
+                $routeProgress.css(
+                    'width',
+                    calc + '%'
+                );
+
+            }
+        );
+
+        // Pause video whenever slides change
+        $routeSlider.on(
+            'beforeChange',
+            function (event, slick, currentSlide, nextSlide) {
+                pauseAllRouteVideos();
+            }
+        );
+
+        $routeSlider.slick({
+
+            centerMode: true,
+            centerPadding: '20%',
+            slidesToShow: 1,
+
+            arrows: true,
+
+            prevArrow:
+                $('.pathway-exchange-route-prev'),
+
+            nextArrow:
+                $('.pathway-exchange-route-next'),
+
+            dots: false,
+            infinite: true,
+
+            responsive: [
+
+                {
+                    breakpoint: 992,
+                    settings: {
+                        centerPadding: '10%'
+                    }
+                },
+
+                {
+                    breakpoint: 768,
+                    settings: {
+                        centerPadding: '40px'
+                    }
+                }
+
+            ]
+        });
+
+        // Pause video when route section scrolls out of view
+        if ('IntersectionObserver' in window) {
+            var routeSectionObserver = new IntersectionObserver(
+                function (entries) {
+                    entries.forEach(function (entry) {
+                        if (!entry.isIntersecting) {
+                            pauseAllRouteVideos();
+                        }
+                    });
+                },
+                {
+                    threshold: 0.1
+                }
+            );
+
+            var routeSection = document.querySelector('.pathway-exchange-route-section');
+            if (routeSection) {
+                routeSectionObserver.observe(routeSection);
+            }
+        }
+    }
+
+
+    // =========================================================
+    // 17. Pathway Exchange Prep Slider
+    // =========================================================
+    var $prepSlider =
+        $('.pathway-exchange-prep-carousel');
+
+    var $prepProgress =
+        $('.pathway-exchange-prep-progress-bar');
+
+
+    if ($prepSlider.length) {
+
+        $prepSlider.on(
+            'init reInit afterChange',
+            function (
+                event,
+                slick,
+                currentSlide
+            ) {
+
+                // When not infinite,
+                // currentSlide goes from
+                // 0 to slideCount - slidesToShow
+
+                var slidesVisible =
+                    slick.options.slidesToShow;
+
+                var maxIndex =
+                    slick.slideCount -
+                    slidesVisible;
+
+                if (maxIndex <= 0) {
+                    maxIndex = 1;
+                }
+
+
+                var i =
+                    currentSlide || 0;
+
+                var calc =
+                    (
+                        (i + 1) /
+                        (maxIndex + 1)
+                    ) * 100;
+
+
+                // Prevent going over 100%
+                if (calc > 100) {
+                    calc = 100;
+                }
+
+
+                $prepProgress.css(
+                    'width',
+                    calc + '%'
+                );
+
+            }
+        );
+
+
+        $prepSlider.slick({
+
+            slidesToShow: 3,
+            slidesToScroll: 1,
+
+            arrows: true,
+
+            prevArrow:
+                $('.pathway-exchange-prep-prev'),
+
+            nextArrow:
+                $('.pathway-exchange-prep-next'),
+
+            dots: false,
+            infinite: false,
+
+            responsive: [
+
+                {
+                    breakpoint: 992,
+                    settings: {
+                        slidesToShow: 2
+                    }
+                },
+
+                {
+                    breakpoint: 768,
+                    settings: {
+                        slidesToShow: 1
+                    }
+                }
+
+            ]
+        });
+    }
+
+
+    // =========================================================
+    // 18. Routes & Programme Types Mobile Slider
+    // =========================================================
+    var $routesSlider =
+        $('#routes-slider-row');
+
+    var $routesImgCol =
+        $('#routes-image-col');
+
+
+    if ($routesSlider.length) {
+
+        function initRoutesSlider() {
+
+            // =================================================
+            // Mobile
+            // =================================================
+            if (
+                window.innerWidth <= 991 &&
+                !$routesSlider.hasClass(
+                    'slick-initialized'
+                )
+            ) {
+
+                // Move image out to avoid it becoming
+                // a slide and keep it static
+
+                $routesImgCol.insertAfter(
+                    $routesSlider
+                );
+
+                $routesImgCol.addClass(
+                    'mobile-static-img'
+                );
+
+
+                $routesSlider.slick({
+
+                    slidesToShow: 1,
+                    slidesToScroll: 1,
+
+                    dots: true,
+                    arrows: false,
+                    infinite: false
+
+                }); 
+
+
+            // =================================================
+            // Desktop
+            // =================================================
+            } else if (
+                window.innerWidth > 991 &&
+                $routesSlider.hasClass(
+                    'slick-initialized'
+                )
+            ) {
+
+                $routesSlider.slick(
+                    'unslick'
+                );
+
+
+                // Move image back to original position
+
+                $routesImgCol.removeClass(
+                    'mobile-static-img'
+                );
+
+                $routesImgCol.insertAfter(
+                    $routesSlider
+                        .children(
+                            '.col-lg-4'
+                        )
+                        .first()
+                );
+            }
+        }
+
+
+        initRoutesSlider();
+
+
+        $(window).on(
+            'resize',
+            initRoutesSlider
+        );
+    }
+
+});
+
+$(document).ready(function () {
+    var $teamGrid = $('.international-relations-team-grid');
+
+    function initTeamResponsiveSlider() {
+        if (!$teamGrid.length) return;
+
+        var windowWidth = window.innerWidth || $(window).width();
+
+        if (windowWidth < 992) {
+            // Initialize 2x2 Slider on Mobile & Tablet (< 992px)
+            if (!$teamGrid.hasClass('slick-initialized')) {
+                $teamGrid.slick({
+                    rows: 2,
+                    slidesToShow: 2,
+                    slidesToScroll: 2,
+                    infinite: false,
+                    dots: true,
+                    arrows: false,
+                    adaptiveHeight: false
+                });
+            }
+        } else {
+            // Destroy Slider on Desktop (>= 992px) to keep static 4-column grid
+            if ($teamGrid.hasClass('slick-initialized')) {
+                $teamGrid.slick('unslick');
+            }
+        }
+    }
+
+    // Initialize on page load
+    initTeamResponsiveSlider();
+
+    // Re-check on window resize with debounce
+    var resizeTimer;
+    $(window).on('resize', function () {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(function () {
+            initTeamResponsiveSlider();
+        }, 150);
+    });
+});
+
+$(document).ready(function () {
+    var $trackGrid = $('.pathway-exchange-track-grid');
+
+    function initTrackResponsiveSlider() {
+        if (!$trackGrid.length) return;
+
+        var windowWidth = window.innerWidth || $(window).width();
+
+        if (windowWidth < 768) {
+            // Initialize 4-stacked cards slider on Mobile (< 768px)
+            if (!$trackGrid.hasClass('slick-initialized')) {
+                $trackGrid.slick({
+                    rows: 4,
+                    slidesToShow: 1,
+                    slidesToScroll: 1,
+                    infinite: false,
+                    dots: true,
+                    arrows: false,
+                    adaptiveHeight: true
+                });
+            }
+        } else {
+            // Desktop & Tablet (>= 768px): Static Grid
+            if ($trackGrid.hasClass('slick-initialized')) {
+                $trackGrid.slick('unslick');
+            }
+        }
+    }
+
+    // Initialize on page load
+    initTrackResponsiveSlider();
+
+    // Re-check on window resize with debounce
+    var resizeTimer;
+    $(window).on('resize', function () {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(function () {
+            initTrackResponsiveSlider();
+        }, 150);
+    });
+});
+
+// =========================================================
+// Pathway Route Finder - Filter & Show More Functionality
+// =========================================================
+document.addEventListener('DOMContentLoaded', function () {
+    const countryFilter = document.getElementById('country-filter');
+    const facultyFilter = document.getElementById('faculty-filter');
+    const resetBtn      = document.getElementById('reset-filters');
+    const loadMoreBtn   = document.getElementById('load-more-btn');
+    const loadMoreWrap  = document.getElementById('load-more-wrapper');
+    const allCards      = document.querySelectorAll('.pathway-card-item');
+    const cardsGrid     = document.getElementById('pathway-cards-grid');
+
+    if (!cardsGrid || allCards.length === 0) return;
+
+    const ITEMS_PER_PAGE = 6;
+    let visibleCount = ITEMS_PER_PAGE;
+    let filteredCards = [];
+
+    let noResultsMsg = document.getElementById('no-faculty-found-msg');
+    if (!noResultsMsg) {
+        noResultsMsg = document.createElement('div');
+        noResultsMsg.id = 'no-faculty-found-msg';
+        noResultsMsg.className = 'col-12 text-center py-5';
+        noResultsMsg.innerHTML = '<h4 class="text-white fw-bold">Faculty Not Found...</h4>';
+        noResultsMsg.style.display = 'none';
+        cardsGrid.appendChild(noResultsMsg);
+    }
+
+    function updateCardDisplay() {
+        const selectedCountry = countryFilter ? countryFilter.value.toLowerCase().trim() : '';
+        const selectedFaculty = facultyFilter ? facultyFilter.value.toLowerCase().trim() : '';
+
+        filteredCards = [];
+        allCards.forEach(card => {
+            const cardCountry = (card.getAttribute('data-country') || '').toLowerCase().trim();
+            const cardFaculty = (card.getAttribute('data-faculty') || '').toLowerCase().trim();
+
+            const matchCountry = !selectedCountry || cardCountry === selectedCountry;
+            const matchFaculty = !selectedFaculty || cardFaculty === selectedFaculty;
+
+            if (matchCountry && matchFaculty) {
+                filteredCards.push(card);
+            } else {
+                card.style.display = 'none';
+            }
+        });
+
+        if (filteredCards.length === 0) {
+            noResultsMsg.style.display = 'block';
+            if (loadMoreWrap) loadMoreWrap.style.display = 'none';
+            return;
+        } else {
+            noResultsMsg.style.display = 'none';
+        }
+
+        filteredCards.forEach((card, index) => {
+            if (index < visibleCount) {
+                card.style.display = 'block';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+
+        if (loadMoreWrap && loadMoreBtn) {
+            if (filteredCards.length <= ITEMS_PER_PAGE) {
+                loadMoreWrap.style.display = 'none';
+            } else {
+                loadMoreWrap.style.display = 'block';
+
+                if (visibleCount >= filteredCards.length) {
+                    loadMoreBtn.textContent = 'Show Less';
+                    loadMoreBtn.setAttribute('data-state', 'less');
+                } else {
+                    loadMoreBtn.textContent = 'Show More';
+                    loadMoreBtn.setAttribute('data-state', 'more');
+                }
+            }
+        }
+    }
+
+    if (countryFilter) {
+        countryFilter.addEventListener('change', function () {
+            visibleCount = ITEMS_PER_PAGE;
+            updateCardDisplay();
+        });
+    }
+
+    if (facultyFilter) {
+        facultyFilter.addEventListener('change', function () {
+            visibleCount = ITEMS_PER_PAGE;
+            updateCardDisplay();
+        });
+    }
+
+    if (resetBtn) {
+        resetBtn.addEventListener('click', function () {
+            if (countryFilter) countryFilter.value = '';
+            if (facultyFilter) facultyFilter.value = '';
+            visibleCount = ITEMS_PER_PAGE;
+            updateCardDisplay();
+        });
+    }
+
+    if (loadMoreBtn) {
+        loadMoreBtn.addEventListener('click', function () {
+            const currentState = loadMoreBtn.getAttribute('data-state');
+
+            if (currentState === 'less') {
+                visibleCount = ITEMS_PER_PAGE;
+                updateCardDisplay();
+
+                if (cardsGrid) {
+                    cardsGrid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            } else {
+                visibleCount += ITEMS_PER_PAGE;
+                updateCardDisplay();
+            }
+        });
+    }
+
+    updateCardDisplay();
+});
+
+// =========================================================
+// 19. Pathway Programmes Table - Filter & Read More / View Less
+// =========================================================
+document.addEventListener('DOMContentLoaded', function () {
+    const countryFilter = document.getElementById('programme-country-filter');
+    const resetBtn      = document.getElementById('reset-programme-filter');
+    const loadMoreBtn   = document.getElementById('programme-load-more-btn');
+    const loadMoreWrap  = document.getElementById('programme-load-more-wrapper');
+    const tableBody     = document.getElementById('programme-table-body');
+    const tableRows     = document.querySelectorAll('.programme-row-item');
+
+    if (!tableBody || tableRows.length === 0) return;
+
+    const ITEMS_PER_PAGE = 5;
+    let visibleCount = ITEMS_PER_PAGE;
+    let filteredRows = [];
+
+    // Create No Results Row if not already present
+    let noResultsRow = document.getElementById('programme-no-results-row');
+    if (!noResultsRow) {
+        noResultsRow = document.createElement('tr');
+        noResultsRow.id = 'programme-no-results-row';
+        noResultsRow.innerHTML = '<td colspan="4" class="text-center py-4 fw-bold text-muted">No programme records found for the selected country.</td>';
+        noResultsRow.style.display = 'none';
+        tableBody.appendChild(noResultsRow);
+    }
+
+    function updateTableDisplay() {
+        const selectedVal = countryFilter ? countryFilter.value.toLowerCase().trim() : '';
+
+        // 1. Filter rows by country
+        filteredRows = [];
+        tableRows.forEach(row => {
+            const rowCountry = (row.getAttribute('data-country') || '').toLowerCase().trim();
+            if (!selectedVal || rowCountry === selectedVal) {
+                filteredRows.push(row);
+            } else {
+                row.style.display = 'none';
+            }
+        });
+
+        // 2. Check if results exist
+        if (filteredRows.length === 0) {
+            noResultsRow.style.display = '';
+            if (loadMoreWrap) loadMoreWrap.style.display = 'none';
+            return;
+        } else {
+            noResultsRow.style.display = 'none';
+        }
+
+        // 3. Paginate / limit visible rows
+        filteredRows.forEach((row, index) => {
+            if (index < visibleCount) {
+                row.style.display = '';
+            } else {
+                row.style.display = 'none';
+            }
+        });
+
+        // 4. Toggle Read More / View Less Button
+        if (loadMoreWrap && loadMoreBtn) {
+            if (filteredRows.length <= ITEMS_PER_PAGE) {
+                // If total records <= 5, no button needed
+                loadMoreWrap.style.display = 'none';
+            } else {
+                loadMoreWrap.style.display = 'block';
+
+                if (visibleCount >= filteredRows.length) {
+                    loadMoreBtn.textContent = 'Show Less';
+                    loadMoreBtn.setAttribute('data-state', 'less');
+                } else {
+                    loadMoreBtn.textContent = 'Show More';
+                    loadMoreBtn.setAttribute('data-state', 'more');
+                }
+            }
+        }
+    }
+
+    // Country Filter Event
+    if (countryFilter) {
+        countryFilter.addEventListener('change', function () {
+            visibleCount = ITEMS_PER_PAGE;
+            updateTableDisplay();
+        });
+    }
+
+    // Reset Button Event
+    if (resetBtn) {
+        resetBtn.addEventListener('click', function () {
+            if (countryFilter) countryFilter.value = '';
+            visibleCount = ITEMS_PER_PAGE;
+            updateTableDisplay();
+        });
+    }
+
+    // Read More / View Less Click Event
+    if (loadMoreBtn) {
+        loadMoreBtn.addEventListener('click', function () {
+            const currentState = loadMoreBtn.getAttribute('data-state');
+
+            if (currentState === 'less') {
+                // Reset back to initial 5 records
+                visibleCount = ITEMS_PER_PAGE;
+                updateTableDisplay();
+
+                // Smooth scroll back to table header
+                const tableSection = document.querySelector('.pathway-exchange-programs-section');
+                if (tableSection) {
+                    tableSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            } else {
+                // Show next 5 records
+                visibleCount += ITEMS_PER_PAGE;
+                updateTableDisplay();
+            }
+        });
+    }
+
+    // Initial Display
+    updateTableDisplay();
+});
+
+

@@ -1,0 +1,219 @@
+@font-face {
+  font-family: 'Figtree-Regular';
+  src: url('../fonts/Figtree-Regular.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Figtree-Medium';
+  src: url('../fonts/Figtree-Medium.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Figtree-SemiBold';
+  src: url('../fonts/Figtree-SemiBold.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Figtree-Bold';
+  src: url('../fonts/Figtree-Bold.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Polymath Display Regular';
+  src: url('../fonts/Polymath Display Regular.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Polymath Display Medium';
+  src: url('../fonts/Polymath Display Medium.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Polymath Display Semibold';
+  src: url('../fonts/Polymath Display Semibold.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Polymath Display Bold';
+  src: url('../fonts/Polymath Display Bold.ttf') format('truetype');
+}
+
+:root {
+  --font-figtree-regular: 'Figtree-Regular', sans-serif;
+  --font-figtree-medium: 'Figtree-Medium', sans-serif;
+  --font-figtree-semibold: 'Figtree-SemiBold', sans-serif;
+  --font-figtree-bold: 'Figtree-Bold', sans-serif;
+  --font-polymath-regular: 'Polymath Display Regular', sans-serif;
+  --font-polymath-medium: 'Polymath Display Medium', sans-serif;
+  --font-polymath-semibold: 'Polymath Display Semibold', sans-serif;
+  --font-polymath-bold: 'Polymath Display Bold', sans-serif;
+}
+
+img {
+  -webkit-user-drag: none;
+  user-drag: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+body {
+  font-family: var(--font-figtree-regular);
+  background-color: #f5f6fa;
+  margin: 0;
+  padding: 0;
+}
+
+/* Scholarship Banner Section */
+.pu-scholarship-section {
+  padding: 40px 15px;
+}
+
+.pu-scholarship-banner {
+  background-color: #0f0445;
+  border-radius: 28px;
+  padding: 48px 56px;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(15, 4, 69, 0.15);
+}
+
+.pu-scholarship-content {
+  flex: 1;
+}
+
+.pu-scholarship-title {
+  font-family: var(--font-polymath-bold);
+  font-size: 52px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #ffc800;
+  margin: 0 0 14px 0;
+}
+
+.pu-scholarship-description {
+  font-family: var(--font-figtree-regular);
+  font-size: 19px;
+  line-height: 1.5;
+  color: #e5e5ed;
+  margin: 0;
+}
+
+.pu-scholarship-action-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 30px;
+  flex-shrink: 0;
+}
+
+.pu-scholarship-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid #ffffff;
+  border-radius: 9999px;
+  padding: 6px 18px;
+  font-family: var(--font-figtree-medium);
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffffff;
+  background-color: transparent;
+}
+
+.pu-scholarship-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background-color: #ffc800;
+  color: #0f0445;
+  font-family: var(--font-figtree-bold);
+  font-size: 18px;
+  font-weight: 700;
+  text-decoration: none;
+  padding: 16px 36px;
+  border-radius: 9999px;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  white-space: nowrap;
+}
+
+.pu-scholarship-btn .pu-btn-text {
+  font-size: 22px;
+  font-family: inherit;
+  font-weight: 700;
+  line-height: 1;
+  color: inherit;
+}
+
+.pu-scholarship-btn img.pu-btn-icon {
+  width: 22px;
+  height: 24px;
+  display: block;
+}
+
+.pu-scholarship-btn:hover {
+  background-color: #ffd633;
+  color: #0f0445;
+}
+
+.pu-scholarship-btn:active {
+  transform: translateY(0);
+}
+
+/* Responsive adjustments */
+@media (max-width: 767px) {
+  .pu-scholarship-banner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 32px 24px;
+    border-radius: 20px;
+    gap: 0;
+  }
+
+  .pu-scholarship-action-wrap {
+    display: contents;
+  }
+
+  .pu-scholarship-badge {
+    order: 1;
+    margin-bottom: 20px;
+  }
+
+  .pu-scholarship-content {
+    order: 2;
+    width: 100%;
+    margin-bottom: 24px;
+  }
+
+  .pu-scholarship-title {
+    font-size: 26px;
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+
+  .pu-scholarship-description {
+    font-size: 14px;
+    line-height: 1.45;
+    color: #e5e5ed;
+  }
+
+  .pu-scholarship-btn {
+    order: 3;
+    padding: 12px 24px;
+    font-size: 16px;
+  }
+
+  .pu-scholarship-btn img.pu-btn-icon {
+    width: 18px;
+    height: 18px;
+  }
+}

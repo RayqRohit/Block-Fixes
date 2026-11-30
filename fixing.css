@@ -1,0 +1,4765 @@
+@font-face {
+    font-family: 'Figtree-Regular';
+    src: url('/wp-content/themes/parul/assets/font/Figtree-Regular.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'Figtree-Medium';
+    src: url('/wp-content/themes/parul/assets/font/Figtree-Medium.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'Figtree-SemiBold';
+    src: url('/wp-content/themes/parul/assets/font/Figtree-SemiBold.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'Figtree-Bold';
+    src: url('/wp-content/themes/parul/assets/font/Figtree-Bold.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'Polymath Display Regular';
+    src: url('/wp-content/themes/parul/assets/font/Polymath-Display-Regular.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'Polymath Display Medium';
+    src: url('/wp-content/themes/parul/assets/font/Polymath-Display-Medium.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'Polymath Display Semibold';
+    src: url('/wp-content/themes/parul/assets/font/Polymath-Display-Semibold.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'Polymath Display Bold';
+    src: url('/wp-content/themes/parul/assets/font/Polymath-Display-Bold.ttf') format('truetype');
+}
+
+:root {
+    --font-figtree-regular: 'Figtree-Regular', sans-serif;
+    --font-figtree-medium: 'Figtree-Medium', sans-serif;
+    --font-figtree-semibold: 'Figtree-SemiBold', sans-serif;
+    --font-figtree-bold: 'Figtree-Bold', sans-serif;
+    --font-polymath-regular: 'Polymath Display Regular', sans-serif;
+    --font-polymath-medium: 'Polymath Display Medium', sans-serif;
+    --font-polymath-semibold: 'Polymath Display Semibold', sans-serif;
+    --font-polymath-bold: 'Polymath Display Bold', sans-serif;
+    --pu-navy-rgb: 15, 4, 69;
+    /* local token: dedupes the repeated rgba(15,4,69,…) below */
+}
+
+img {
+    -webkit-user-drag: none;
+    user-drag: none;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+/* ==========================================================================
+   How To Apply - Hero Section Styles (Custom Brand & Assets)
+   ========================================================================== */
+
+.how-to-apply-hero-section {
+  /* min-height: 95vh; */
+  background-color: #f6f7fb;
+  background-image:
+    radial-gradient(ellipse at 15% 35%, rgba(220, 226, 238, 0.6) 0%, transparent 60%),
+    radial-gradient(ellipse at 85% 65%, rgba(206, 212, 230, 0.45) 0%, transparent 65%),
+    url('https://www.paruluniversity.ac.in/wp-content/uploads/2026/10/hostel-residence-background-scaled.webp');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Badges */
+.how-to-apply-badge {
+  color: #140d36;
+  font-family: var(--font-figtree-bold);
+  font-size: 0.82rem;
+  letter-spacing: 0.02em;
+  border-color: rgba(220, 224, 235, 0.8) !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+
+
+/* Title */
+.how-to-apply-title {
+  font-family: var(--font-polymath-bold);
+  color: #14083c;
+  font-size: 3.5rem;
+  line-height: 1.08;
+}
+
+/* Description */
+.how-to-apply-description {
+  font-family: var(--font-figtree-regular);
+  color: #3b3a4a;
+  font-size: 1.05rem;
+  line-height: 1.62;
+  max-width: 580px;
+}
+
+/* Action Buttons */
+.how-to-apply-btn {
+  font-family: var(--font-figtree-semibold);
+  font-size: 0.98rem;
+  padding: 0.85rem 1.85rem;
+  transition: all 0.25s ease;
+  cursor: pointer;
+}
+
+.how-to-apply-btn-primary {
+  background-color: #160c40;
+  color: #ffffff;
+  border: 2px solid #160c40;
+  box-shadow: 0 6px 20px rgba(22, 12, 64, 0.25);
+}
+
+.how-to-apply-btn-primary:hover {
+  background-color: #26166b;
+  border-color: #26166b;
+  color: #ffffff;
+}
+
+.how-to-apply-btn-outline {
+  background-color: #ffffff;
+  color: #160c40;
+  border: 1.5px solid #160c40;
+}
+
+.how-to-apply-btn-outline:hover {
+  background-color: #f1f2f8;
+  color: #160c40;
+}
+
+/* Note below buttons */
+.how-to-apply-note {
+  font-family: var(--font-figtree-regular);
+  color: #727182;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  max-width: 500px;
+}
+
+/* Left Content Column Bottom Spacing */
+.how-to-apply-content-col {
+  padding-bottom: 4.5rem;
+}
+
+/* Right Visual Wrapper */
+.how-to-apply-desktop-visual-col {
+  justify-content: center !important;
+}
+
+.how-to-apply-visual-wrapper {
+  max-width: 650px;
+  margin-left: -2rem;
+}
+
+/* Student Image */
+.how-to-apply-student-img {
+  max-height: min(650px, calc(80vh - 1rem));
+  width: 100%;
+  object-fit: contain;
+  vertical-align: bottom;
+  filter: drop-shadow(0 15px 30px rgba(15, 4, 69, 0.12));
+}
+
+/* Floating "5 Steps" badge */
+.how-to-apply-floating-card {
+  left: 10%;
+  top: 36%;
+  background-color: #0d0638;
+  gap: 0.85rem;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  backdrop-filter: blur(8px);
+}
+
+.how-to-apply-floating-number {
+  font-family: var(--font-polymath-bold);
+  font-size: 2.85rem;
+  line-height: 0.9;
+  color: #ffbb00;
+}
+
+.how-to-apply-floating-text {
+  font-family: var(--font-figtree-bold);
+  font-size: 0.85rem;
+  line-height: 1.25;
+	color : #fff;
+}
+
+	.how-to-apply-btn svg{
+		display : none;
+	}
+
+
+
+/* Bottom colored bar */
+.how-to-apply-bottom-bar {
+  height: 8px;
+  background-color: #5746eb;
+}
+
+/* ==========================================================================
+   How To Apply - Highlights Bar
+   ========================================================================== */
+
+.how-to-apply-highlights-bar {
+  background-color: #0e053a;
+  border-bottom: 8px solid #5746eb;
+}
+
+.how-to-apply-highlights-wrapper {
+  padding: 1rem 0.5rem;
+}
+
+.how-to-apply-highlight-item {
+  flex: 1 1 auto;
+}
+
+.how-to-apply-highlight-title {
+  font-family: var(--font-polymath-bold);
+  font-size: 2.85rem;
+  color: #ffbb00;
+  line-height: 1.08;
+}
+
+.how-to-apply-highlight-desc {
+  font-family: var(--font-figtree-regular);
+  font-size: 1.2rem;
+  color: #e0dff2;
+}
+
+/* White separator dot between items */
+.how-to-apply-highlight-dot {
+  width: 10px;
+  height: 10px;
+  background-color: #ffffff;
+  border-radius: 50%;
+  opacity: 0.85;
+  margin: 0 1.5rem;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   How To Apply - Before You Apply Section
+   ========================================================================== */
+
+.how-to-apply-before-section {
+  background-color: #ffffff;
+}
+
+.how-to-apply-before-subtitle {
+  font-family: var(--font-figtree-bold);
+  font-size: 1.35rem;
+  color: #120938;
+}
+
+.how-to-apply-before-title {
+  font-family: var(--font-polymath-bold);
+  font-size: 3.25rem;
+  line-height: 1.1;
+  color: #100636;
+}
+
+.how-to-apply-text-pink {
+  color: #a42c67;
+	font-family : inherit;
+	font-size : inherit;
+}
+
+.how-to-apply-before-desc {
+  font-family: var(--font-figtree-regular);
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: #3f3e4d;
+}
+
+/* Before Cards */
+.how-to-apply-before-card {
+  background-color: #ffffff;
+  border-radius: 20px;
+  position: relative;
+  border: 2.5px solid transparent;
+  background:
+    linear-gradient(#ffffff, #ffffff) padding-box,
+    linear-gradient(to right, #B53C72 0%, #5641E0 100%) border-box;
+  box-shadow: 0 8px 30px rgba(18, 9, 56, 0.04);
+}
+
+
+/* Purple Pill Badges on Cards */
+.how-to-apply-pill-badge {
+  background-color: #4a3df5;
+  color: #ffffff;
+  font-family: var(--font-figtree-semibold);
+  font-size: 0.88rem;
+  padding: 0.45rem 1.1rem;
+  border-radius: 8px;
+}
+
+/* Card Titles and Text */
+.how-to-apply-card-title {
+  font-family: var(--font-polymath-bold);
+  font-size: 2.15rem;
+  line-height: 1.2;
+  color: #120938;
+}
+
+.how-to-apply-card-desc {
+  font-family: var(--font-figtree-regular);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #434252;
+}
+
+/* Link with Arrow */
+.how-to-apply-card-link {
+  font-family: var(--font-figtree-bold);
+  color: #120938;
+  font-size: 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-bottom: 2px solid #120938;
+  padding-bottom: 2px;
+  line-height: 1.2;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.how-to-apply-card-link:hover {
+  opacity: 0.8;
+  color: #4a3df5;
+  border-color: #4a3df5;
+}
+
+.how-to-apply-card-link:hover .how-to-apply-arrow {
+  color: #4a3df5;
+  transform: translate(2px, -2px);
+}
+
+.how-to-apply-arrow {
+  font-size: 1rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: currentColor;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.how-to-apply-arrow path {
+  stroke: currentColor;
+}
+
+/* Tag Buttons in Right Card */
+.how-to-apply-tag-btn {
+  font-family: var(--font-figtree-medium);
+  font-size: 0.82rem;
+  padding: 0.42rem 0.95rem;
+  border-radius: 50rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  line-height: 1.2;
+  transition: all 0.2s ease;
+}
+
+
+.how-to-apply-tag-btn span,
+.how-to-apply-tag-btn i,
+.how-to-apply-btn-arrow-icon {
+  font-size: 0.82rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease;
+}
+
+.how-to-apply-btn-arrow-icon {
+  width: 14px;
+  height: 14px;
+}
+
+.how-to-apply-tag-btn:hover span,
+.how-to-apply-tag-btn:hover i,
+.how-to-apply-tag-btn:hover .how-to-apply-btn-arrow-icon {
+  transform: translate(2px, -2px);
+}
+
+.how-to-apply-tag-btn-dark {
+  background-color: #120938;
+  color: #ffffff;
+}
+
+.how-to-apply-tag-btn-dark span,
+.how-to-apply-tag-btn-dark i,
+.how-to-apply-tag-btn-dark .how-to-apply-btn-arrow-icon {
+  color: #ffffff;
+}
+
+.how-to-apply-tag-btn-dark:hover {
+  background-color: #26166b;
+  color: #ffffff;
+}
+
+.how-to-apply-tag-btn-dark:hover span,
+.how-to-apply-tag-btn-dark:hover i,
+.how-to-apply-tag-btn-dark:hover .how-to-apply-btn-arrow-icon {
+  color: #ffffff;
+}
+
+.how-to-apply-tag-btn-light {
+  background-color: #e5e5ec;
+  color: #252433;
+}
+
+.how-to-apply-tag-btn-light span,
+.how-to-apply-tag-btn-light i,
+.how-to-apply-tag-btn-light .how-to-apply-btn-arrow-icon {
+  color: #000000;
+}
+
+.how-to-apply-tag-btn-light:hover {
+  background-color: #d8d8e2;
+  color: #120938;
+}
+
+.how-to-apply-tag-btn-light:hover span,
+.how-to-apply-tag-btn-light:hover i,
+.how-to-apply-tag-btn-light:hover .how-to-apply-btn-arrow-icon {
+  color: #120938;
+}
+
+.how-to-apply-btn-arrow-icon path {
+  stroke: currentColor;
+}
+
+/* ==========================================================================
+   How To Apply - Step by Step Application Section
+   ========================================================================== */
+
+.how-to-apply-steps-pin-container {
+  position: relative;
+  height: 250vh;
+}
+
+.how-to-apply-steps-section {
+  position: sticky;
+  top: 130px;
+  min-height: calc(100vh - 120px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: 3.5rem;
+  padding-bottom: 3.5rem;
+  background-color: #0f0445;
+  color: #ffffff;
+  overflow: hidden;
+  z-index: 10;
+}
+
+.how-to-apply-steps-header {
+  margin-bottom: 1.5rem !important;
+}
+
+.how-to-apply-steps-subtitle {
+  font-family: var(--font-figtree-semibold);
+  font-size: 1.35rem;
+  color: #ffffff;
+}
+
+.how-to-apply-steps-title {
+  font-family: var(--font-polymath-bold);
+  font-size: 3rem;
+  line-height: 1.1;
+  color: #ffffff;
+}
+
+.how-to-apply-steps-highlight {
+  color: #ffc400;
+	font-family : inherit;
+	font-size : inherit;
+}
+
+.how-to-apply-steps-desc {
+  font-family: var(--font-figtree-regular);
+  font-size: 1rem;
+  color: #c5c4d9;
+}
+
+/* Cards Grid */
+.how-to-apply-step-col {
+  display: flex;
+}
+
+.how-to-apply-step-card {
+  background-color: #201358;
+  border-radius: 18px;
+  border: 1.5px solid rgba(255, 255, 255, 0.08);
+  transition: border-color 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), 
+              box-shadow 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), 
+              transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  position: relative;
+  cursor: pointer;
+}
+
+.how-to-apply-step-card:hover {
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+/* Active Highlighted Card */
+.how-to-apply-step-card-active {
+  border-color: #ffc400 !important;
+  box-shadow: 0 0 25px rgba(255, 196, 0, 0.18);
+  transform: translateY(-4px);
+}
+
+.how-to-apply-step-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: #10083a;
+  border: 1.5px solid rgba(255, 255, 255, 0.15);
+  font-family: var(--font-figtree-bold);
+  font-size: 0.95rem;
+  color: #ffffff;
+}
+
+.how-to-apply-step-card-active .how-to-apply-step-number {
+  background-color: #ffc400;
+  border-color: #ffc400;
+  color: #10083a;
+}
+
+.how-to-apply-step-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.how-to-apply-step-img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  opacity: 0.65;
+  transition: opacity 0.3s ease;
+}
+
+.how-to-apply-step-card-active .how-to-apply-step-img,
+.how-to-apply-step-card:hover .how-to-apply-step-img {
+  opacity: 1;
+}
+
+.how-to-apply-step-card-title {
+  font-family: var(--font-figtree-bold);
+  font-size: 1.22rem;
+  line-height: 1.35;
+  color: #ffffff;
+}
+
+.how-to-apply-step-card-active .how-to-apply-step-card-title {
+  color: #ffc400;
+}
+
+.how-to-apply-step-card-desc {
+  font-family: var(--font-figtree-regular);
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: #a7a4c7;
+}
+
+/* Note inside active card */
+.how-to-apply-step-note {
+  background-color: rgba(16, 8, 58, 0.7);
+  border: 1px solid rgba(255, 196, 0, 0.25);
+  font-family: var(--font-figtree-medium);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: #ffc400;
+}
+
+/* Bottom Campus Bar */
+.how-to-apply-campus-bar {
+  background-color: #150e44;
+  border: 1.5px solid rgba(255, 255, 255, 0.08);
+}
+
+.how-to-apply-campus-text {
+  font-family: var(--font-figtree-regular);
+  font-size: 1rem;
+  color: #b0adc9;
+}
+
+/* CTA buttons inside campus bar */
+.how-to-apply-portal-btn {
+  background-color: #ffc400;
+  color: #10083a;
+  font-family: var(--font-figtree-bold);
+  font-size: 0.95rem;
+  padding: 0.65rem 1.6rem;
+  border-radius: 50rem;
+  box-shadow: 0 4px 20px rgba(255, 196, 0, 0.35);
+  transition: all 0.25s ease;
+  white-space: nowrap;
+}
+
+.how-to-apply-portal-btn:hover {
+  background-color: #ffcd26;
+  color: #10083a;
+}
+
+.how-to-apply-pay-btn {
+  background-color: #10083a;
+  color: #ffffff;
+  border: 1.5px solid rgba(255, 255, 255, 0.2);
+  font-family: var(--font-figtree-semibold);
+  font-size: 0.95rem;
+  padding: 0.65rem 1.6rem;
+  border-radius: 50rem;
+  transition: all 0.25s ease;
+  white-space: nowrap;
+}
+
+.how-to-apply-pay-btn:hover {
+  background-color: #1c1056;
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   How To Apply - Documents Section
+   ========================================================================== */
+
+.how-to-apply-docs-section {
+  background-color: #ffffff;
+}
+
+.how-to-apply-docs-subtitle {
+  font-family: var(--font-figtree-bold);
+  font-size: 1.35rem;
+  color: #100636;
+}
+
+.how-to-apply-docs-title {
+  font-family: var(--font-polymath-bold);
+  font-size: 3.25rem;
+  line-height: 1.1;
+  color: #100636;
+}
+
+.how-to-apply-docs-purple {
+  color: #7b39a3;
+	font-family : inherit;
+	font-size : inherit;
+}
+
+.how-to-apply-docs-desc {
+  font-family: var(--font-figtree-regular);
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: #3f3e4d;
+}
+
+/* Documents Cards with Gradient Outline */
+.how-to-apply-docs-card {
+  background-color: #ffffff;
+  border-radius: 20px;
+  position: relative;
+  border: 2px solid transparent;
+  background:
+    linear-gradient(#ffffff, #ffffff) padding-box,
+    linear-gradient(to right, #B53C72 0%, #5641E0 100%) border-box;
+  box-shadow: 0 8px 30px rgba(18, 9, 56, 0.04);
+}
+
+/* Document Item Row */
+.how-to-apply-doc-item {
+  background-color: #ffffff;
+  border: 1px solid rgba(220, 222, 235, 0.9);
+  border-radius: 12px !important;
+  transition: all 0.2s ease;
+}
+
+.how-to-apply-doc-item:hover {
+  border-color: rgba(86, 65, 224, 0.4);
+  box-shadow: 0 4px 15px rgba(86, 65, 224, 0.08);
+}
+
+.how-to-apply-doc-arrow {
+  width: 28px;
+  height: 28px;
+  background-color: #edf0f8;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.how-to-apply-doc-arrow-img {
+  width: 13px;
+  height: 12px;
+  object-fit: contain;
+  transition: transform 0.2s ease;
+}
+
+.how-to-apply-doc-item:hover .how-to-apply-doc-arrow-img {
+  transform: translateX(2px);
+}
+
+.how-to-apply-doc-text {
+  font-family: var(--font-figtree-bold);
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: #14083c;
+}
+
+/* Bottom Disclaimer */
+.how-to-apply-docs-disclaimer {
+  max-width: 950px;
+}
+
+.how-to-apply-docs-info-icon {
+  color: #666578 !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.how-to-apply-docs-info-icon svg {
+  stroke: #666578 !important;
+  color: #666578 !important;
+}
+
+.how-to-apply-docs-info-icon svg * {
+  stroke: #666578 !important;
+}
+
+.how-to-apply-docs-disclaimer-text {
+  font-family: var(--font-figtree-regular);
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: #666578;
+}
+
+.how-to-apply-docs-disclaimer-text strong{
+    font-family: var(--font-figtree-regular);
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: #666578;
+}
+
+.how-to-apply-docs-link {
+  color: #5641E0;
+  text-decoration: underline;
+  font-family: var(--font-figtree-medium);
+  transition: color 0.2s ease;
+  font-size : inherit;
+}
+
+.how-to-apply-docs-link:hover {
+  color: #3b28b5;
+	text-decoration: underline;
+}
+
+/* ==========================================================================
+   How To Apply - The Five Steps Section
+   ========================================================================== */
+
+.how-to-apply-five-steps-section {
+  background-color: #0f0445;
+  color: #ffffff;
+}
+
+.how-to-apply-five-steps-subtitle {
+  font-family: var(--font-figtree-semibold);
+  font-size: 1.85rem;
+  color: #ffffff;
+}
+
+.how-to-apply-five-steps-title {
+  font-family: var(--font-polymath-bold);
+  font-size: 3.5rem;
+  line-height: 1.1;
+  color: #ffffff;
+}
+
+.how-to-apply-five-steps-highlight {
+  color: #ffc400;
+}
+
+.how-to-apply-five-steps-desc {
+  font-family: var(--font-figtree-regular);
+  font-size: 1.05rem;
+  color: #c5c4d9;
+}
+
+/* Five Step Cards */
+.how-to-apply-five-step-col {
+  display: flex;
+}
+
+.how-to-apply-five-step-card {
+  background-color: #201358;
+  border-radius: 18px;
+  border: 2.1px solid #fff;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  position: relative;
+}
+
+.how-to-apply-five-step-card:hover {
+  border-color: #ffc400;
+}
+
+/* Step Badge Tag */
+.how-to-apply-step-tag {
+  display: inline-block;
+  background-color: #2b1d6e;
+  color: #d1ccf5;
+  font-family: var(--font-figtree-bold);
+  font-size: 0.88rem;
+  letter-spacing: 0.04em;
+  padding: 0.4rem 0.95rem;
+  border-radius: 8px;
+}
+
+/* Step Card Title and Description */
+.how-to-apply-five-step-title {
+  font-family: var(--font-figtree-bold);
+  font-size: 1.45rem;
+  line-height: 1.3;
+  color: #ffc400;
+}
+
+.how-to-apply-five-step-desc {
+  font-family: var(--font-figtree-regular);
+  font-size: 0.95rem;
+  color: #c2c0dc;
+}
+
+/* ==========================================================================
+   How To Apply - Get Help Section
+   ========================================================================== */
+
+.how-to-apply-help-section {
+  background-color: #fafafb;
+}
+
+.how-to-apply-help-subtitle {
+  font-family: var(--font-figtree-bold);
+  font-size: 1.75rem;
+  color: #100636;
+}
+
+.how-to-apply-help-title {
+  font-family: var(--font-polymath-bold);
+  font-size: 3.25rem;
+  line-height: 1.1;
+  color: #100636;
+}
+
+.how-to-apply-help-purple {
+  color: #7b39a3;
+	font-family : inherit;
+	font-size : inherit;
+}
+
+.how-to-apply-help-desc {
+  font-family: var(--font-figtree-regular);
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: #3f3e4d;
+}
+
+/* Main Two Help Cards */
+.how-to-apply-help-card {
+  background-color: #ffffff;
+  border-radius: 20px;
+  position: relative;
+  border: 2px solid transparent;
+  background:
+    linear-gradient(#ffffff, #ffffff) padding-box,
+    linear-gradient(to right, #B53C72 0%, #5641E0 100%) border-box;
+  box-shadow: 0 8px 30px rgba(18, 9, 56, 0.04);
+  min-height: 330px;
+}
+
+/* Soft grey pill badges */
+.how-to-apply-help-badge {
+  background-color: #f1f2f8;
+  color: #1b0e4a;
+  font-family: var(--font-figtree-bold);
+  font-size: 0.82rem;
+  padding: 0.35rem 0.95rem;
+  border-radius: 8px;
+}
+
+.how-to-apply-help-card-title {
+  font-family: var(--font-polymath-bold);
+  font-size: 2.15rem;
+  line-height: 1.2;
+  background: linear-gradient(to right, #B53C72 0%, #5641E0 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  display: block;
+}
+
+.how-to-apply-help-card-desc {
+  font-family: var(--font-figtree-regular);
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: #3f3e4d;
+  max-width: 480px;
+}
+
+.how-to-apply-help-card-desc strong {
+  color: #14083c;
+  font-family: var(--font-figtree-bold);
+}
+
+/* Underlined Card Link with Arrow */
+.how-to-apply-help-link {
+  font-family: var(--font-figtree-bold);
+  color: #14083c;
+  font-size: 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-bottom: 2px solid #14083c;
+  padding-bottom: 2px;
+  line-height: 1.2;
+  transition: opacity 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.how-to-apply-help-link:hover {
+  opacity: 0.85;
+  color: #5641E0;
+  border-color: #5641E0;
+}
+
+.how-to-apply-help-link:hover .how-to-apply-arrow {
+  color: #5641E0;
+  transform: translate(2px, -2px);
+}
+
+/* Background Watermark Illustration Images */
+.how-to-apply-help-bg-img {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.how-to-apply-bg-portal {
+  width: 135px;
+  height: auto;
+  bottom: 0;
+}
+
+.how-to-apply-bg-eligibility {
+  width: 145px;
+  height: auto;
+  bottom: 0;
+}
+
+/* Bottom 4 Feature Mini Cards */
+.how-to-apply-mini-card {
+  background-color: #ffffff;
+  border: 1.5px solid rgba(220, 222, 235, 0.9);
+  border-radius: 16px !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  min-height: 125px;
+  justify-content: center !important;
+  gap: 0.75rem;
+}
+
+.how-to-apply-mini-card:hover {
+  border-color: rgba(86, 65, 224, 0.45);
+}
+
+.how-to-apply-mini-title {
+  font-family: var(--font-figtree-bold);
+  font-size: 1.15rem;
+  color: #14083c;
+  line-height: 1.35;
+}
+
+.how-to-apply-mini-arrow {
+  color: #14083c;
+  font-family: var(--font-figtree-bold);
+  font-size: 1.25rem;
+  font-weight: 900;
+  line-height: 1;
+  margin-left: 0.5rem;
+  display: inline-flex;
+  align-items: flex-end;
+  justify-content: center;
+  transform: translateY(2px);
+  transition: transform 0.2s ease, color 0.2s ease;
+  flex-shrink: 0;
+}
+
+.how-to-apply-mini-card:hover .how-to-apply-mini-arrow {
+  transform: translate(2px, 0);
+  color: #5641E0;
+}
+
+.how-to-apply-mini-desc {
+  font-family: var(--font-figtree-regular);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: #6d6b82;
+}
+
+.how-to-apply-mini-dots {
+  display: none !important;
+}
+
+/* ==========================================================================
+   How To Apply - Fees & Scholarship Section
+   ========================================================================== */
+
+.how-to-apply-fees-section {
+  background-color: #ffffff;
+  padding-top: 4.5rem;
+  padding-bottom: 4.5rem;
+}
+
+.how-to-apply-fees-subtitle {
+  font-family: var(--font-figtree-bold);
+  font-size: 1.65rem;
+  color: #100638;
+}
+
+.how-to-apply-fees-title {
+  font-family: var(--font-polymath-bold, sans-serif);
+  font-size: 3.6rem;
+  line-height: 1.1;
+  font-weight: 800;
+  color: #100638;
+}
+
+.how-to-apply-fees-purple {
+  color: #83409b;
+	font-family : inherit;
+	font-size : inherit;
+}
+
+.how-to-apply-fees-desc {
+  font-family: var(--font-figtree-regular, sans-serif);
+  font-size: 1.05rem;
+  line-height: 1.55;
+  color: #2e2b3e;
+  max-width: 75%;
+}
+
+.how-to-apply-fees-link {
+  font-family: var(--font-figtree-bold, sans-serif);
+  color: #100638;
+  font-size: 1.05rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-bottom: 2px solid #100638;
+  padding-bottom: 1px;
+  line-height: 1.2;
+  transition: opacity 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.how-to-apply-fees-link:hover {
+  opacity: 0.8;
+  color: #5641E0;
+  border-color: #5641E0;
+}
+
+.how-to-apply-fees-link:hover .how-to-apply-arrow {
+  color: #5641E0;
+  transform: translate(2px, -2px);
+}
+
+/* Action Fee Cards */
+.how-to-apply-fee-card {
+  background-color: #ffffff;
+  border: 1.5px solid #d5d7e6;
+  border-radius: 14px !important;
+  min-height: 76px;
+  padding: 1.1rem 1rem !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+  text-align: center;
+}
+
+.how-to-apply-fee-card:hover {
+  border-color: rgba(86, 65, 224, 0.4);
+}
+
+.how-to-apply-fee-card-text {
+  font-family: var(--font-figtree-bold, sans-serif);
+  font-size: 1.35rem;
+  font-weight: 800;
+  background: linear-gradient(to right, #B53C72 0%, #5641E0 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.35rem;
+  line-height: 1.2;
+}
+
+.how-to-apply-fee-card-arrow {
+  font-family: var(--font-figtree-bold, sans-serif);
+  font-size: 1.35rem;
+  font-weight: 900;
+  line-height: 1;
+  display: inline-flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: linear-gradient(to right, #B53C72 0%, #5641E0 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  transform: translateY(2px);
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+
+.how-to-apply-fee-card:hover .how-to-apply-fee-card-arrow {
+  transform: translate(2px, 0);
+}
+
+.how-to-apply-fees-disclaimer {
+  font-family: var(--font-figtree-regular, sans-serif);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #5b586d;
+}
+
+/* ==========================================================================
+   How To Apply - FAQ Section
+   ========================================================================== */
+
+.how-to-apply-faq-section {
+  background-color: #fff;
+  padding-block: 65px;
+}
+
+.how-to-apply-faq-subtitle {
+  font-family: var(--font-figtree-bold, sans-serif);
+  font-size: 28px;
+  color: #0F0445;
+  margin-bottom: 8px;
+}
+
+.how-to-apply-faq-title {
+  font-family: var(--font-polymath-bold, sans-serif);
+  font-size: 56px;
+  color: #0F0445;
+  line-height: 1.1;
+  margin-bottom: 16px;
+}
+
+.how-to-apply-faq-gradient {
+  background: linear-gradient(90deg, #B53C72 0%, #5641E0 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.how-to-apply-faq-desc {
+  font-family: var(--font-figtree-regular, sans-serif);
+  font-size: 18px;
+  color: #444;
+  margin-bottom: 40px;
+}
+
+.how-to-apply-faq-list {
+  border-top: 1px solid #e8e8e8;
+}
+
+.how-to-apply-faq-details {
+  border-bottom: 1px solid #e8e8e8;
+}
+
+.how-to-apply-faq-summary {
+  font-family: var(--font-figtree-semibold, sans-serif);
+  font-size: 1.2rem;
+  color: #444;
+  padding: 24px 0;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  user-select: none;
+}
+
+.how-to-apply-faq-summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Plus / Minus indicator */
+.how-to-apply-faq-summary::after {
+  content: '+';
+  font-size: 32px;
+  font-weight: 300;
+  color: #999;
+  transition: transform 0.3s ease;
+  line-height: 1;
+}
+
+.how-to-apply-faq-details[open] .how-to-apply-faq-summary::after {
+  transform: rotate(45deg);
+}
+
+.how-to-apply-faq-details[open] .how-to-apply-faq-summary {
+  color: #0F0445;
+}
+
+.how-to-apply-faq-details-content {
+  padding-bottom: 24px;
+  padding-right: 40px;
+  font-family: var(--font-figtree-regular, sans-serif);
+  font-size: 16px;
+  color: #444;
+  line-height: 1.6;
+  overflow: hidden;
+}
+
+.how-to-apply-faq-details-content p{
+	font-family : inherit;
+	font-size : inherit;
+	color : inherit;
+	line-height : inherit;
+}
+
+.how-to-apply-btn-dark {
+  background-color: #0F0445;
+  color: #fff;
+  border-radius: 30px;
+  padding: 12px 32px;
+  font-family: var(--font-figtree-semibold, sans-serif);
+  font-size: 18px;
+  border: none;
+  transition: opacity 0.3s;
+  cursor: pointer;
+}
+
+.how-to-apply-btn-dark:hover {
+  opacity: 0.8;
+  color: #fff;
+}
+
+.apply-area {
+    background: linear-gradient(90deg, #362B8D -13.85%, #9360A2 24.7%, #F9C474 84.1%);
+    padding: .75rem;
+    text-align: center;
+    display: -ms-flexbox;
+    display: flex;
+    -ms-flex-pack: center;
+    justify-content: center;
+}
+
+
+
+
+/* MEDIA FILES */
+
+
+
+
+.page-id-91260 .mb-4 { margin-bottom: 1.5rem !important; }
+
+@media (min-width: 767px) {
+	
+   .page-id-91260 .p-4 {
+    padding: 1.5rem !important;
+  }
+	
+	.page-id-91260 .mb-3 {
+    margin-bottom: 1rem !important;
+}
+	
+}
+
+@media (min-width : 991px){
+	  .page-id-91260 .p-md-5 {
+    padding: 3rem !important;
+  }
+}
+
+.page-id-91260 .p-2 {
+    padding: .5rem !important;
+}
+
+.page-id-91260 .mb-2 {
+    margin-bottom: .5rem !important;
+}
+
+@media (min-width: 1200px) {
+  .page-id-91260 .mb-xl-4 {
+    margin-bottom: 1.5rem !important;
+  }
+}
+
+
+
+.page-id-91260 .mb-5 {
+    margin-bottom: 3rem !important;
+}
+
+.page-id-91260 .mt-4 {
+    margin-top: 1.5rem !important;
+}
+
+
+
+.apply-area {
+    background: linear-gradient(90deg, #362b8d -13.85%, #9360a2 24.7%, #f9c474 84.1%);
+    padding: .75rem;
+    text-align: center;
+    display: -ms-flexbox;
+    display: flex;
+    -ms-flex-pack: center;
+    justify-content: center;
+}
+
+.apply-area .apply-area-wrapper {
+    display: -ms-flexbox;
+    display: flex;
+    -ms-flex-align: center;
+    align-items: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+}
+
+.apply-area .admission {
+    padding-right: 1rem;
+    border-right: 2px solid var(--white);
+}
+
+.apply-area .apply-content {
+    display: -ms-flexbox;
+    display: flex;
+    -ms-flex-align: center;
+    align-items: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+    margin-left: 1rem;
+    gap: .4375rem;
+    transition: .35s;
+}
+
+.apply-area .apply-area-wrapper .apply-area-img {
+    min-width: 40px;
+    max-width: 40px;
+    margin: 0 .4375rem;
+}
+
+
+
+@media (max-width: 575px) {
+
+  /* Hero Section Background & Container */
+  .how-to-apply-hero-section {
+    min-height: auto;
+   background-image: url('https://www.paruluniversity.ac.in/wp-content/uploads/2026/09/cirr-background-phone-1.webp') !important;
+    background-size: cover !important;
+    background-position: center top !important;
+    background-repeat: no-repeat !important;
+    padding-top: 9rem !important;
+    padding-bottom: 2rem !important;
+  }
+
+  .how-to-apply-content-col {
+    padding-bottom: 1.5rem !important;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* Badges - single centered badge "Admission 2026-27" */
+  .how-to-apply-badges-wrapper {
+    justify-content: center !important;
+    margin-bottom: 1.25rem !important;
+  }
+
+  .how-to-apply-badge {
+    font-size: 0.9rem !important;
+    padding: 0.55rem 1.4rem !important;
+    box-shadow: 0 4px 14px rgba(15, 4, 69, 0.06) !important;
+    border-radius: 50px !important;
+  }
+
+  .how-to-apply-badge-naac {
+    display: none !important;
+  }
+
+  /* Title */
+  .how-to-apply-title {
+    font-size: 2.65rem !important;
+    line-height: 1.1 !important;
+    margin-bottom: 1rem !important;
+    letter-spacing: -0.02em;
+    color: #100638 !important;
+  }
+
+  /* Description */
+  .how-to-apply-description {
+    font-size: 0.98rem !important;
+    line-height: 1.55 !important;
+    color: #555365 !important;
+    margin-bottom: 1.5rem !important;
+    padding-inline: 0.25rem;
+  }
+
+  /* Hide Desktop Student Visual */
+  .how-to-apply-desktop-visual-col {
+    display: none !important;
+  }
+
+  /* Mobile Card with campus photo and 5 steps badge overlay */
+  .how-to-apply-mobile-card {
+    display: block !important;
+    width: 100% !important;
+    max-width: 440px;
+    margin-inline: auto;
+    border-radius: 18px !important;
+    border: 1px solid rgba(15, 4, 69, 0.08);
+    background-color: #100638;
+  }
+
+  .how-to-apply-mobile-img {
+    height: 340px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 18px;
+    display: block;
+  }
+
+  .how-to-apply-mobile-card-overlay {
+    background: linear-gradient(180deg,
+        rgba(15, 8, 75, 0) 0%,
+        rgba(17, 10, 85, 0.42) 20%,
+        rgba(17, 9, 86, 0.78) 45%,
+        rgba(15, 6, 76, 0.94) 70%,
+        #0e0544 100%);
+    border-bottom-left-radius: 18px;
+    border-bottom-right-radius: 18px;
+    padding: 3.5rem 1.35rem 1.25rem !important;
+    text-align: left;
+  }
+
+  .how-to-apply-mobile-card-number {
+    font-family: var(--font-polymath-bold, sans-serif);
+    font-size: 3.85rem;
+    line-height: 0.85;
+    color: #ffbb00;
+  }
+
+  .how-to-apply-mobile-card-headline {
+    font-family: var(--font-figtree-bold, sans-serif);
+    font-size: 1.25rem;
+    line-height: 1.2;
+    color: #ffffff;
+  }
+
+  .how-to-apply-mobile-card-sub {
+    font-family: var(--font-figtree-regular, sans-serif);
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.9);
+    margin-top: 0.35rem;
+  }
+
+  /* CTA Buttons - 50% half-and-half in one line with flex-wrap */
+  .how-to-apply-btns-wrapper {
+    width: 100% !important;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    gap: 0.75rem !important;
+    margin-bottom: 1.5rem !important;
+    justify-content: center !important;
+  }
+
+  .how-to-apply-btn {
+    width: calc(50% - 0.4rem) !important;
+    flex: 1 1 calc(50% - 0.4rem) !important;
+    min-width: 0 !important;
+    text-align: center !important;
+    font-size: clamp(0.85rem, 2.4vw, 1.1rem) !important;
+    line-height: 1.25 !important;
+    font-family: var(--font-figtree-bold, sans-serif) !important;
+    padding: 0.85rem 0.65rem !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 0.35rem !important;
+    white-space: normal !important;
+    word-wrap: break-word !important;
+    overflow-wrap: break-word !important;
+  }
+
+  /* Up to 575px: Take two lines (one up, one down) */
+  @media (max-width: 575px) {
+    .how-to-apply-btns-wrapper {
+      flex-direction: column !important;
+      flex-wrap: wrap !important;
+      gap: 0.85rem !important;
+    }
+
+    .how-to-apply-btn {
+      width: 100% !important;
+      flex: 1 1 100% !important;
+      font-size: 1.25rem !important;
+      padding: 0.95rem 1.25rem !important;
+    }
+  }
+
+  .how-to-apply-btn-primary {
+    background-color: #ffbb00 !important;
+    color: #100638 !important;
+    border: 2px solid #ffbb00 !important;
+    box-shadow: none !important;
+  }
+
+  .how-to-apply-btn-arrow {
+    display: inline-block !important;
+    font-size: 1.15rem;
+    line-height: 1;
+    font-weight: 800;
+    flex-shrink: 0 !important;
+  }
+
+  .how-to-apply-btn-outline {
+    background-color: #ffffff !important;
+    color: #100638 !important;
+    border: 2px solid #b6b9cb !important;
+  }
+
+  /* Subtitle note at bottom */
+  .how-to-apply-note {
+    font-size: 0.82rem !important;
+    line-height: 1.45 !important;
+    text-align: center;
+    color: #727182;
+  }
+
+  .how-to-apply-bottom-bar {
+    height: 6px;
+    background-color: #ffbb00;
+  }
+
+  /* ==========================================================================
+     Highlights Bar - Mobile Responsive (max-width: 575px)
+     ========================================================================== */
+  .how-to-apply-highlights-bar {
+    background-color: #0b0235 !important;
+    padding-top: 1.5rem !important;
+    padding-bottom: 2rem !important;
+    border-bottom: 6px solid #ffbb00 !important;
+  }
+
+  .how-to-apply-highlights-wrapper {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 0 !important;
+    padding: 0 !important;
+  }
+
+  .how-to-apply-highlight-item {
+    width: 100% !important;
+    text-align: center !important;
+    padding: 1.85rem 1rem !important;
+    border-bottom: none !important;
+    position: relative;
+    flex: none !important;
+  }
+
+  .how-to-apply-highlight-item::after {
+    content: "" !important;
+    position: absolute !important;
+    bottom: 0 !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    width: 337px !important;
+    max-width: 90% !important;
+    height: 1px !important;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.00) 0%, rgba(255, 255, 255, 0.50) 50%, rgba(153, 153, 153, 0.00) 100%) !important;
+    z-index: 5 !important;
+    pointer-events: none !important;
+    display: block !important;
+  }
+
+  .how-to-apply-highlight-item:last-of-type::after {
+    display: none !important;
+  }
+
+  .how-to-apply-highlight-title {
+    font-size: 2.35rem !important;
+    line-height: 1.1 !important;
+    color: #ffbb00 !important;
+    margin-bottom: 0.45rem !important;
+    font-family: var(--font-polymath-bold, sans-serif) !important;
+    font-weight: 800 !important;
+  }
+
+  .how-to-apply-highlight-desc {
+    font-size: 1.1rem !important;
+    line-height: 1.35 !important;
+    color: #ffffff !important;
+    font-family: var(--font-figtree-regular, sans-serif) !important;
+  }
+
+  .how-to-apply-highlight-dot {
+    display: none !important;
+  }
+
+  /* ==========================================================================
+     Before You Apply Section - Mobile Responsive (max-width: 480px)
+     ========================================================================== */
+  .how-to-apply-before-section {
+    padding-top: 3rem !important;
+    padding-bottom: 3rem !important;
+  }
+
+  .how-to-apply-before-header {
+    margin-bottom: 2rem !important;
+    text-align: left;
+  }
+
+  .how-to-apply-before-subtitle {
+    font-size: 1.15rem !important;
+    font-family: var(--font-figtree-bold, sans-serif) !important;
+    color: #100638 !important;
+    margin-bottom: 0.5rem !important;
+  }
+
+  .how-to-apply-before-title {
+    font-size: 2.35rem !important;
+    line-height: 1.12 !important;
+    color: #100638 !important;
+    font-family: var(--font-polymath-bold, sans-serif) !important;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem !important;
+  }
+
+  .how-to-apply-text-pink {
+    color: #b53c72 !important;
+  }
+
+  .how-to-apply-before-desc {
+    font-size: 0.98rem !important;
+    line-height: 1.55 !important;
+    color: #555365 !important;
+  }
+
+  /* Cards */
+  .how-to-apply-before-card {
+    padding: 1.75rem 1.35rem 1.5rem !important;
+    border-radius: 20px !important;
+    border: 2px solid transparent !important;
+    background:
+      linear-gradient(#ffffff, #ffffff) padding-box,
+      linear-gradient(to right, #B53C72 0%, #5641E0 100%) border-box !important;
+    box-shadow: 0 4px 20px rgba(18, 9, 56, 0.04) !important;
+  }
+
+  .how-to-apply-pill-badge {
+    font-size: 0.85rem !important;
+    padding: 0.45rem 1.1rem !important;
+    border-radius: 8px !important;
+    background-color: #4a3df5 !important;
+    margin-bottom: 1.25rem !important;
+  }
+
+  /* Gradient Card Title (Compare before you commit & Know the requirement...) */
+  .how-to-apply-card-title {
+    font-size: 1.75rem !important;
+    line-height: 1.18 !important;
+    font-family: var(--font-polymath-bold, sans-serif) !important;
+    background: linear-gradient(to right, #B53C72 0%, #5641E0 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.85rem !important;
+  }
+
+  .how-to-apply-card-desc {
+    font-size: 0.95rem !important;
+    line-height: 1.5 !important;
+    color: #555365 !important;
+    margin-bottom: 1.25rem !important;
+  }
+
+  /* Soft horizontal divider above link & tags in mobile card */
+  .how-to-apply-before-card>div:last-child {
+    border-top: 1px solid #e8e9f2;
+    padding-top: 1rem !important;
+  }
+
+  .how-to-apply-card-link {
+    font-size: 0.95rem !important;
+    font-family: var(--font-figtree-bold, sans-serif) !important;
+    color: #100638 !important;
+    border-bottom: 1.5px solid #100638 !important;
+    padding-bottom: 1px !important;
+  }
+
+  /* Tags inside 2nd card */
+  .how-to-apply-tag-btn {
+    font-size: 0.82rem !important;
+    padding: 0.45rem 1rem !important;
+    font-family: var(--font-figtree-bold, sans-serif) !important;
+  }
+
+  .how-to-apply-tag-btn-dark {
+    background-color: #100638 !important;
+  }
+
+  .how-to-apply-tag-btn-light {
+    background-color: #e2e4ee !important;
+    color: #100638 !important;
+  }
+
+  /* ==========================================================================
+     The Application, Step by Step - Mobile Responsive (max-width: 480px)
+     ========================================================================== */
+  .how-to-apply-steps-pin-container {
+    height: auto !important;
+    position: static !important;
+  }
+
+  .how-to-apply-steps-section {
+    position: static !important;
+    min-height: auto !important;
+    padding-top: 3.5rem !important;
+    padding-bottom: 3.5rem !important;
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+    background-color: #0d0638 !important;
+    display: block !important;
+  }
+
+  .how-to-apply-steps-section .container {
+    padding-left: 0.5rem !important;
+    padding-right: 0.5rem !important;
+  }
+
+  .how-to-apply-steps-header {
+    margin-bottom: 2rem !important;
+    text-align: left;
+  }
+
+  .how-to-apply-steps-subtitle {
+    font-size: 1.15rem !important;
+    font-family: var(--font-figtree-bold, sans-serif) !important;
+    color: #ffffff !important;
+    margin-bottom: 0.5rem !important;
+  }
+
+  .how-to-apply-steps-title {
+    font-size: 2.35rem !important;
+    line-height: 1.12 !important;
+    color: #ffffff !important;
+    font-family: var(--font-polymath-bold, sans-serif) !important;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.85rem !important;
+  }
+
+  .how-to-apply-steps-highlight {
+    color: #ffc400 !important;
+  }
+
+  .how-to-apply-steps-desc {
+    font-size: 0.98rem !important;
+    line-height: 1.55 !important;
+    color: #b3b0cb !important;
+  }
+
+  /* Vertical Stack of Step Cards */
+  .how-to-apply-steps-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    margin-bottom: 2rem !important;
+  }
+
+  .how-to-apply-step-col {
+    width: 100% !important;
+    padding: 0 !important;
+  }
+
+  /* Step Card Header Layout (Number and Heading in the Same Line) */
+  .how-to-apply-step-card {
+    display: grid !important;
+    grid-template-columns: auto 1fr !important;
+    grid-template-rows: auto auto !important;
+    column-gap: 0.95rem !important;
+    row-gap: 0.85rem !important;
+    align-items: center !important;
+    padding: 1.65rem 1.45rem !important;
+    border-radius: 18px !important;
+    border: 1.5px solid rgba(255, 255, 255, 0.08) !important;
+    background-color: #170d46 !important;
+    transform: none !important;
+    box-shadow: none !important;
+  }
+
+  .how-to-apply-step-card-active {
+    border: 1.5px solid #ffbb00 !important;
+    box-shadow: none !important;
+  }
+
+  /* First row: Header div with number, icon is hidden */
+  .how-to-apply-step-card>div:first-child {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    margin-bottom: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+  }
+
+  .how-to-apply-step-icon {
+    display: none !important;
+  }
+
+  .how-to-apply-step-number {
+    width: 40px !important;
+    height: 40px !important;
+    font-size: 0.95rem !important;
+    font-family: var(--font-figtree-bold, sans-serif) !important;
+    background-color: #0f0738 !important;
+    border: 1.5px solid rgba(255, 255, 255, 0.22) !important;
+    color: #ffffff !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  .how-to-apply-step-card-active .how-to-apply-step-number {
+    background-color: #0f0738 !important;
+    border-color: rgba(255, 255, 255, 0.25) !important;
+    color: #ffffff !important;
+  }
+
+  /* Title: placed right next to the number on line 1 */
+  .how-to-apply-step-card-title {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    font-size: 1.45rem !important;
+    line-height: 1.25 !important;
+    font-family: var(--font-polymath-bold, sans-serif) !important;
+    font-weight: 800 !important;
+    color: #ffbb00 !important;
+    margin-bottom: 0 !important;
+  }
+
+  .how-to-apply-step-card-active .how-to-apply-step-card-title {
+    color: #ffbb00 !important;
+  }
+
+  /* Description: spans across both columns underneath */
+  .how-to-apply-step-card-desc {
+    grid-column: 1 / -1 !important;
+    grid-row: 2 !important;
+    font-size: 1.05rem !important;
+    line-height: 1.55 !important;
+    color: #b7b5d2 !important;
+    margin-bottom: 0 !important;
+  }
+
+  .how-to-apply-step-note {
+    grid-column: 1 / -1 !important;
+    grid-row: 3 !important;
+    background-color: rgba(13, 6, 48, 0.9) !important;
+    border: 1px solid rgba(255, 196, 0, 0.3) !important;
+    font-size: 0.78rem !important;
+    color: #ffbb00 !important;
+    padding: 0.65rem 0.85rem !important;
+    margin-top: 0.5rem !important;
+  }
+
+
+  /* Bottom Campus Action Bar & Stacked Buttons */
+  .how-to-apply-campus-bar {
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 1rem !important;
+  }
+
+  .how-to-apply-campus-bar>div {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    gap: 0.85rem !important;
+    order: 1 !important;
+  }
+
+  .how-to-apply-portal-btn {
+    width: 100% !important;
+    text-align: center !important;
+    font-size: 1.3rem !important;
+    font-family: var(--font-figtree-bold, sans-serif) !important;
+    padding: 0.95rem 1.25rem !important;
+    background-color: #ffbb00 !important;
+    color: #100638 !important;
+    border-radius: 50rem !important;
+    border: 2px solid #ffbb00 !important;
+    box-shadow: none !important;
+    display: block !important;
+  }
+
+  .how-to-apply-pay-btn {
+    width: 100% !important;
+    text-align: center !important;
+    font-size: 1.3rem !important;
+    font-family: var(--font-figtree-bold, sans-serif) !important;
+    padding: 0.95rem 1.25rem !important;
+    background-color: #0b0235 !important;
+    color: #ffffff !important;
+    border: 2px solid #ffffff !important;
+    border-radius: 50rem !important;
+    display: block !important;
+  }
+
+  .how-to-apply-campus-text {
+    order: 2 !important;
+    font-size: 0.92rem !important;
+    line-height: 1.5 !important;
+    color: #8c88ab !important;
+    text-align: left !important;
+    margin-top: 0.5rem !important;
+  }
+
+  /* ==========================================================================
+     Documents Section - Mobile Responsive (max-width: 480px)
+     ========================================================================== */
+  .how-to-apply-docs-section {
+    padding-top: 3.5rem !important;
+    padding-bottom: 3.5rem !important;
+    background-color: #ffffff !important;
+  }
+
+  .how-to-apply-docs-header {
+    margin-bottom: 2rem !important;
+    text-align: left;
+  }
+
+  .how-to-apply-docs-subtitle {
+    font-size: 1.15rem !important;
+    font-family: var(--font-figtree-bold, sans-serif) !important;
+    color: #100638 !important;
+    margin-bottom: 0.5rem !important;
+  }
+
+  .how-to-apply-docs-title {
+    font-size: 2.35rem !important;
+    line-height: 1.12 !important;
+    color: #100638 !important;
+    font-family: var(--font-polymath-bold, sans-serif) !important;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.85rem !important;
+  }
+
+  .how-to-apply-docs-purple {
+    color: #5641E0 !important;
+  }
+
+  .how-to-apply-docs-desc {
+    font-size: 0.98rem !important;
+    line-height: 1.55 !important;
+    color: #555365 !important;
+  }
+
+  /* Outer Grid and Card Containers: remove dual outer gradient borders on mobile */
+  .how-to-apply-docs-section .row.g-4 {
+    --bs-gutter-y: 0.85rem !important;
+    margin-bottom: 1.5rem !important;
+  }
+
+  .how-to-apply-docs-card {
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    gap: 0.85rem !important;
+  }
+
+  /* Each Document Item */
+  .how-to-apply-doc-item {
+    background-color: #ffffff !important;
+    border: 1.5px solid #dcdde8 !important;
+    border-radius: 14px !important;
+    padding: 1.1rem 1.15rem !important;
+    gap: 0.95rem !important;
+    box-shadow: none !important;
+  }
+
+  .how-to-apply-doc-arrow {
+    width: 30px !important;
+    height: 30px !important;
+    background-color: #eceff8 !important;
+    border-radius: 8px !important;
+  }
+
+  .how-to-apply-doc-arrow-img {
+    width: 14px !important;
+    height: 13px !important;
+  }
+
+  .how-to-apply-doc-text {
+    font-size: 0.95rem !important;
+    line-height: 1.45 !important;
+    color: #100638 !important;
+    font-family: var(--font-figtree-bold, sans-serif) !important;
+  }
+
+  /* Bottom Grey Preparation List Box */
+  .how-to-apply-docs-disclaimer {
+    background-color: #f1f2f6 !important;
+    border-radius: 16px !important;
+    padding: 1.35rem 1.25rem !important;
+    margin-top: 0.5rem !important;
+  }
+
+  .how-to-apply-docs-info-icon {
+    display: none !important;
+  }
+
+  .how-to-apply-docs-disclaimer-text {
+    font-size: 0.92rem !important;
+    line-height: 1.55 !important;
+    color: #636177 !important;
+  }
+
+  .how-to-apply-docs-disclaimer-text strong {
+    color: #2b283d !important;
+    font-family: var(--font-figtree-bold, sans-serif) !important;
+  }
+
+  .how-to-apply-docs-link {
+    color: #100638 !important;
+    text-decoration: underline !important;
+    font-family: var(--font-figtree-bold, sans-serif) !important;
+  }
+
+  /* ==========================================================================
+     After you apply (The Five Steps) - Mobile Responsive (max-width: 480px)
+     ========================================================================== */
+  .how-to-apply-five-steps-section {
+    padding-top: 3.5rem !important;
+    padding-bottom: 3.5rem !important;
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+    background-color: #0d0638 !important;
+  }
+
+  .how-to-apply-five-steps-section .container {
+    padding-left: 0.5rem !important;
+    padding-right: 0.5rem !important;
+  }
+
+  .how-to-apply-five-steps-header {
+    margin-bottom: 2rem !important;
+    text-align: left;
+  }
+
+  .how-to-apply-five-steps-subtitle {
+    font-size: 1.15rem !important;
+    font-family: var(--font-figtree-bold, sans-serif) !important;
+    color: #ffffff !important;
+    margin-bottom: 0.5rem !important;
+  }
+
+  .how-to-apply-five-steps-title {
+    font-size: 2.35rem !important;
+    line-height: 1.12 !important;
+    color: #ffffff !important;
+    font-family: var(--font-polymath-bold, sans-serif) !important;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.85rem !important;
+  }
+
+  .how-to-apply-five-steps-desc {
+    font-size: 0.98rem !important;
+    line-height: 1.55 !important;
+    color: #b3b0cb !important;
+  }
+
+  /* Stacked Step Cards with White Border */
+  .how-to-apply-five-steps-grid {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
+  .how-to-apply-five-step-col {
+    width: 100% !important;
+    padding: 0 !important;
+  }
+
+  .how-to-apply-five-step-card {
+    background-color: #1a0f4c !important;
+    border: 1.8px solid rgba(255, 255, 255, 0.85) !important;
+    border-radius: 20px !important;
+    padding: 1.65rem 1.45rem !important;
+    box-shadow: none !important;
+    transform: none !important;
+  }
+
+  .how-to-apply-five-step-card>div:first-child {
+    margin-bottom: 1rem !important;
+  }
+
+  .how-to-apply-step-tag {
+    background-color: #271a62 !important;
+    color: #c9c5ed !important;
+    font-family: var(--font-figtree-bold, sans-serif) !important;
+    font-size: 0.82rem !important;
+    letter-spacing: 0.04em !important;
+    padding: 0.35rem 0.85rem !important;
+    border-radius: 8px !important;
+  }
+
+  .how-to-apply-five-step-title {
+    font-size: 1.45rem !important;
+    line-height: 1.25 !important;
+    font-family: var(--font-polymath-bold, sans-serif) !important;
+    font-weight: 800 !important;
+    color: #ffbb00 !important;
+    margin-bottom: 0.75rem !important;
+  }
+
+  .how-to-apply-five-step-desc {
+    font-size: 1.05rem !important;
+    line-height: 1.55 !important;
+    color: #c8c6e2 !important;
+  }
+
+  /* ==========================================================================
+     Fees & Scholarship Section - Mobile Responsive (max-width: 480px)
+     ========================================================================== */
+  .how-to-apply-fees-section {
+    padding-top: 3.5rem !important;
+    padding-bottom: 3.5rem !important;
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+    background-color: #ffffff !important;
+  }
+
+  .how-to-apply-fees-section .container {
+    padding-left: 0.5rem !important;
+    padding-right: 0.5rem !important;
+  }
+
+  .how-to-apply-fees-header {
+    margin-bottom: 2rem !important;
+    text-align: left;
+  }
+
+  .how-to-apply-fees-subtitle {
+    font-size: 1.15rem !important;
+    font-family: var(--font-figtree-bold, sans-serif) !important;
+    color: #100638 !important;
+    margin-bottom: 0.5rem !important;
+  }
+
+  .how-to-apply-fees-title {
+    font-size: 2.35rem !important;
+    line-height: 1.12 !important;
+    color: #100638 !important;
+    font-family: var(--font-polymath-bold, sans-serif) !important;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.25rem !important;
+  }
+
+  .how-to-apply-fees-purple {
+    color: #83409b !important;
+  }
+
+  .how-to-apply-fees-desc {
+    font-size: 0.98rem !important;
+    line-height: 1.55 !important;
+    color: #555365 !important;
+    max-width: 100% !important;
+    margin-bottom: 0.85rem !important;
+  }
+
+  .how-to-apply-fees-desc:last-of-type {
+    margin-bottom: 0 !important;
+  }
+
+  .how-to-apply-fees-header {
+    margin-bottom: 1.25rem !important;
+  }
+
+  .how-to-apply-fees-header .mb-5 {
+    display: none !important;
+    margin-bottom: 0 !important;
+  }
+
+  /* 2x2 Action Cards Grid */
+  .how-to-apply-fees-section .row.g-3 {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 0.9rem !important;
+    margin-bottom: 1.5rem !important;
+    margin-top: 0 !important;
+  }
+
+  .how-to-apply-fees-section .row.g-3>div {
+    width: 100% !important;
+    padding: 0 !important;
+    margin-top: 0 !important;
+  }
+
+  .how-to-apply-fee-card {
+    min-height: 80px !important;
+    padding: 1rem 0.95rem !important;
+    border-radius: 14px !important;
+    border: 1.5px solid #d5d7e6 !important;
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    text-align: left !important;
+    background-color: #ffffff !important;
+  }
+
+  .how-to-apply-fee-card-text {
+    font-size: 1.05rem !important;
+    line-height: 1.3 !important;
+    font-family: var(--font-figtree-bold, sans-serif) !important;
+    font-weight: 800 !important;
+    background: linear-gradient(to right, #B53C72 0%, #5641E0 100%) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    background-clip: text !important;
+    display: inline !important;
+    height: auto !important;
+    width: auto !important;
+  }
+
+  .how-to-apply-fee-card-arrow {
+    font-size: 1.15rem !important;
+    font-weight: 800 !important;
+    background: linear-gradient(to right, #B53C72 0%, #5641E0 100%) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    background-clip: text !important;
+    display: inline-block !important;
+    margin-left: 0.35rem !important;
+  }
+
+  .how-to-apply-fees-disclaimer {
+    font-size: 0.92rem !important;
+    line-height: 1.5 !important;
+    color: #636177 !important;
+  }
+
+  /* ==========================================================================
+     Get Help Section - Mobile Responsive (max-width: 480px)
+     ========================================================================== */
+  .how-to-apply-help-section {
+    padding-top: 3.5rem !important;
+    padding-bottom: 3.5rem !important;
+    background-color: #fafafb !important;
+  }
+
+  .how-to-apply-help-header {
+    margin-bottom: 1.75rem !important;
+    text-align: left !important;
+  }
+
+  .how-to-apply-help-subtitle {
+    font-size: 1.15rem !important;
+    font-family: var(--font-figtree-bold, sans-serif) !important;
+    color: #100638 !important;
+    margin-bottom: 0.4rem !important;
+  }
+
+  .how-to-apply-help-title {
+    font-size: 2.35rem !important;
+    line-height: 1.12 !important;
+    color: #100638 !important;
+    font-family: var(--font-polymath-bold, sans-serif) !important;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.85rem !important;
+  }
+
+  .how-to-apply-help-purple {
+    color: #83409b !important;
+  }
+
+  .how-to-apply-help-desc {
+    font-size: 0.98rem !important;
+    line-height: 1.55 !important;
+    color: #555365 !important;
+  }
+
+  /* Main Help Cards Stack */
+  .how-to-apply-help-card {
+    min-height: auto !important;
+    padding: 1.75rem 1.35rem 1.5rem !important;
+    border-radius: 20px !important;
+    background: #ffffff !important;
+    border: 1.5px solid #dcdde8 !important;
+    box-shadow: none !important;
+    margin-bottom: 0.25rem !important;
+  }
+
+  /* Dark Navy Pill Badges */
+  .how-to-apply-help-badge {
+    background-color: #0f0445 !important;
+    color: #ffffff !important;
+    font-family: var(--font-figtree-bold, sans-serif) !important;
+    font-size: 0.78rem !important;
+    padding: 0.35rem 0.85rem !important;
+    border-radius: 6px !important;
+    margin-bottom: 1.25rem !important;
+  }
+
+  /* Card Headings in Gradient */
+  .how-to-apply-help-card-title {
+    font-size: 1.45rem !important;
+    line-height: 1.25 !important;
+    font-family: var(--font-polymath-bold, sans-serif) !important;
+    background: linear-gradient(to right, #B53C72 0%, #5641E0 100%) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    background-clip: text !important;
+    margin-bottom: 0.85rem !important;
+  }
+
+  .how-to-apply-help-card-desc {
+    font-size: 0.88rem !important;
+    line-height: 1.55 !important;
+    color: #555365 !important;
+    margin-bottom: 1.25rem !important;
+  }
+
+  .how-to-apply-help-card-desc strong {
+    color: #100638 !important;
+  }
+
+  .how-to-apply-help-link {
+    font-size: 0.98rem !important;
+    font-family: var(--font-figtree-bold, sans-serif) !important;
+    color: #100638 !important;
+    border-bottom: 2px solid #100638 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 0.3rem !important;
+  }
+
+  /* Hide watermark background illustrations on mobile */
+  .how-to-apply-help-bg-img {
+    display: none !important;
+  }
+
+  /* Bottom Mini Feature Cards Horizontal Carousel Scroll */
+  .how-to-apply-mini-cards-row {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    scroll-snap-type: x mandatory !important;
+    -webkit-overflow-scrolling: touch !important;
+    gap: 0.75rem !important;
+    margin-left: -0.25rem !important;
+    margin-right: -0.25rem !important;
+    padding-bottom: 0.5rem !important;
+    scrollbar-width: none !important;
+  }
+
+  .how-to-apply-mini-cards-row::-webkit-scrollbar {
+    display: none !important;
+  }
+
+  .how-to-apply-mini-cards-row>div {
+    flex: 0 0 calc(52% - 0.5rem) !important;
+    max-width: calc(52% - 0.5rem) !important;
+    scroll-snap-align: start !important;
+    padding: 0 !important;
+  }
+
+  .how-to-apply-mini-card {
+    min-height: 180px !important;
+    padding: 1.25rem 1.1rem !important;
+    border-radius: 18px !important;
+    border: 1.5px solid #e1e3ed !important;
+    background-color: #ffffff !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    align-items: flex-start !important;
+    text-align: left !important;
+  }
+
+  .how-to-apply-mini-card .d-flex {
+    display: block !important;
+    width: 100% !important;
+    margin-bottom: 0.35rem !important;
+  }
+
+  .how-to-apply-mini-title {
+    font-size: 1rem !important;
+    line-height: 1.25 !important;
+    font-family: var(--font-figtree-bold, sans-serif) !important;
+    color: #100638 !important;
+    margin-bottom: 0.45rem !important;
+  }
+
+  .how-to-apply-mini-arrow {
+    position: absolute !important;
+    bottom: 1.1rem !important;
+    left: 1.1rem !important;
+    margin-left: 0 !important;
+    font-size: 1.15rem !important;
+    color: #100638 !important;
+  }
+
+  .how-to-apply-mini-desc {
+    font-size: 0.85rem !important;
+    line-height: 1.4 !important;
+    color: #636177 !important;
+    margin-bottom: 1.75rem !important;
+  }
+
+  /* Carousel Dots */
+  .how-to-apply-mini-dots {
+    display: flex !important;
+    gap: 0.35rem !important;
+    margin-top: 1.25rem !important;
+  }
+
+  .how-to-apply-mini-dot {
+    width: 14px;
+    height: 5px;
+    border-radius: 10px;
+    background-color: #c5c8d6;
+    display: inline-block;
+  }
+
+  .how-to-apply-mini-dot.active {
+    width: 22px;
+    background-color: #ffbb00;
+  }
+
+  /* ==========================================================================
+     FAQ Section Header - Mobile Responsive (max-width: 480px)
+     ========================================================================== */
+  .how-to-apply-faq-section {
+    padding-top: 3.5rem !important;
+    padding-bottom: 3.5rem !important;
+    background-color: #ffffff !important;
+  }
+
+  .how-to-apply-faq-subtitle {
+    font-size: 1.15rem !important;
+    font-family: var(--font-figtree-bold, sans-serif) !important;
+    color: #100638 !important;
+    margin-bottom: 0.4rem !important;
+    text-transform: capitalize;
+  }
+
+  .how-to-apply-faq-title {
+    font-size: 2.35rem !important;
+    line-height: 1.12 !important;
+    color: #100638 !important;
+    font-family: var(--font-polymath-bold, sans-serif) !important;
+    letter-spacing: -0.02em;
+    margin-bottom: 0 !important;
+  }
+
+  .how-to-apply-faq-desc {
+    display: none !important;
+  }
+}
+
+@media (min-width: 576px) and (max-width: 767px) {
+
+  /* Hero Section Background & Container */
+  .how-to-apply-hero-section {
+    min-height: auto;
+   background-image: url('https://www.paruluniversity.ac.in/wp-content/uploads/2026/09/cirr-background-phone-1.webp') !important;
+    background-size: cover !important;
+    background-position: center top !important;
+    background-repeat: no-repeat !important;
+    padding-top: 9rem !important;
+    padding-bottom: 2rem !important;
+  }
+
+  .how-to-apply-content-col {
+    padding-bottom: 1.5rem !important;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* Badges - single centered badge "Admission 2026-27" */
+  .how-to-apply-badges-wrapper {
+    justify-content: center !important;
+    margin-bottom: 1.25rem !important;
+  }
+
+  .how-to-apply-badge {
+    font-size: 0.9rem !important;
+    padding: 0.55rem 1.4rem !important;
+    box-shadow: 0 4px 14px rgba(15, 4, 69, 0.06) !important;
+    border-radius: 50px !important;
+  }
+
+  .how-to-apply-badge-naac {
+    display: none !important;
+  }
+
+  /* Title */
+  .how-to-apply-title {
+    font-size: 2.65rem !important;
+    line-height: 1.1 !important;
+    margin-bottom: 1rem !important;
+    letter-spacing: -0.02em;
+    color: #100638 !important;
+  }
+
+  /* Description */
+  .how-to-apply-description {
+    font-size: 0.98rem !important;
+    line-height: 1.55 !important;
+    color: #555365 !important;
+    margin-bottom: 1.5rem !important;
+    padding-inline: 0.25rem;
+  }
+
+  /* Hide Desktop Student Visual */
+  .how-to-apply-desktop-visual-col {
+    display: none !important;
+  }
+
+  /* Mobile Card with campus photo and 5 steps badge overlay */
+  .how-to-apply-mobile-card {
+    display: block !important;
+    width: 100% !important;
+    max-width: 440px;
+    margin-inline: auto;
+    border-radius: 18px !important;
+    border: 1px solid rgba(15, 4, 69, 0.08);
+    background-color: #100638;
+  }
+
+  .how-to-apply-mobile-img {
+    height: 340px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 18px;
+    display: block;
+  }
+
+  .how-to-apply-mobile-card-overlay {
+    background: linear-gradient(180deg,
+        rgba(15, 8, 75, 0) 0%,
+        rgba(17, 10, 85, 0.42) 20%,
+        rgba(17, 9, 86, 0.78) 45%,
+        rgba(15, 6, 76, 0.94) 70%,
+        #0e0544 100%);
+    border-bottom-left-radius: 18px;
+    border-bottom-right-radius: 18px;
+    padding: 3.5rem 1.35rem 1.25rem !important;
+    text-align: left;
+  }
+
+  .how-to-apply-mobile-card-number {
+    font-family: var(--font-polymath-bold, sans-serif);
+    font-size: 3.85rem;
+    line-height: 0.85;
+    color: #ffbb00;
+  }
+
+  .how-to-apply-mobile-card-headline {
+    font-family: var(--font-figtree-bold, sans-serif);
+    font-size: 1.25rem;
+    line-height: 1.2;
+    color: #ffffff;
+  }
+
+  .how-to-apply-mobile-card-sub {
+    font-family: var(--font-figtree-regular, sans-serif);
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.9);
+    margin-top: 0.35rem;
+  }
+
+  /* CTA Buttons - 50% half-and-half in one line with flex-wrap */
+  .how-to-apply-btns-wrapper {
+    width: 100% !important;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    gap: 0.75rem !important;
+    margin-bottom: 1.5rem !important;
+    justify-content: center !important;
+  }
+
+  .how-to-apply-btn {
+    width: calc(50% - 0.4rem) !important;
+    flex: 1 1 calc(50% - 0.4rem) !important;
+    min-width: 0 !important;
+    text-align: center !important;
+    font-size: clamp(0.85rem, 2.4vw, 1.1rem) !important;
+    line-height: 1.25 !important;
+    font-family: var(--font-figtree-bold, sans-serif) !important;
+    padding: 0.85rem 0.65rem !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 0.35rem !important;
+    white-space: normal !important;
+    word-wrap: break-word !important;
+    overflow-wrap: break-word !important;
+  }
+
+  /* Up to 575px: Take two lines (one up, one down) */
+  @media (max-width: 575px) {
+    .how-to-apply-btns-wrapper {
+      flex-direction: column !important;
+      flex-wrap: wrap !important;
+      gap: 0.85rem !important;
+    }
+
+    .how-to-apply-btn {
+      width: 100% !important;
+      flex: 1 1 100% !important;
+      font-size: 1.25rem !important;
+      padding: 0.95rem 1.25rem !important;
+    }
+  }
+
+  .how-to-apply-btn-primary {
+    background-color: #ffbb00 !important;
+    color: #100638 !important;
+    border: 2px solid #ffbb00 !important;
+    box-shadow: none !important;
+  }
+
+  .how-to-apply-btn-arrow {
+    display: inline-block !important;
+    font-size: 1.15rem;
+    line-height: 1;
+    font-weight: 800;
+    flex-shrink: 0 !important;
+  }
+
+  .how-to-apply-btn-outline {
+    background-color: #ffffff !important;
+    color: #100638 !important;
+    border: 2px solid #b6b9cb !important;
+  }
+
+  /* Subtitle note at bottom */
+  .how-to-apply-note {
+    font-size: 0.82rem !important;
+    line-height: 1.45 !important;
+    text-align: center;
+    color: #727182;
+  }
+
+  .how-to-apply-bottom-bar {
+    height: 6px;
+    background-color: #ffbb00;
+  }
+
+  /* ==========================================================================
+     Highlights Bar - Mobile Responsive (max-width: 767px)
+     ========================================================================== */
+  .how-to-apply-highlights-bar {
+    background-color: #0b0235 !important;
+    padding-top: 1.5rem !important;
+    padding-bottom: 2rem !important;
+    border-bottom: 6px solid #ffbb00 !important;
+  }
+
+  .how-to-apply-highlights-wrapper {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 1.75rem 1rem !important;
+    padding: 0.5rem 0 !important;
+    align-items: start !important;
+    justify-content: center !important;
+  }
+
+  .how-to-apply-highlight-item {
+    width: 100% !important;
+    text-align: center !important;
+    padding: 0.5rem 0.25rem !important;
+    border-bottom: none !important;
+    position: relative;
+    flex: none !important;
+  }
+
+  .how-to-apply-highlight-item::after {
+    display: none !important;
+  }
+
+  .how-to-apply-highlight-item:last-of-type::after {
+    display: none !important;
+  }
+
+  .how-to-apply-highlight-title {
+    font-size: 2.25rem !important;
+    line-height: 1.15 !important;
+    color: #ffc400 !important;
+    margin-bottom: 0.35rem !important;
+    font-family: var(--font-polymath-bold, sans-serif) !important;
+    font-weight: 800 !important;
+  }
+
+  .how-to-apply-highlight-desc {
+    font-size: 1.1rem !important;
+    line-height: 1.35 !important;
+    color: #ffffff !important;
+    font-family: var(--font-figtree-regular, sans-serif) !important;
+  }
+
+  .how-to-apply-highlight-dot {
+    display: none !important;
+  }
+
+  /* ==========================================================================
+     Before You Apply Section - Mobile Responsive (max-width: 480px)
+     ========================================================================== */
+  .how-to-apply-before-section {
+    padding-top: 3rem !important;
+    padding-bottom: 3rem !important;
+  }
+
+  .how-to-apply-before-header {
+    margin-bottom: 2rem !important;
+    text-align: left;
+  }
+
+  .how-to-apply-before-subtitle {
+    font-size: 1.15rem !important;
+    font-family: var(--font-figtree-bold, sans-serif) !important;
+    color: #100638 !important;
+    margin-bottom: 0.5rem !important;
+  }
+
+  .how-to-apply-before-title {
+    font-size: 2.35rem !important;
+    line-height: 1.12 !important;
+    color: #100638 !important;
+    font-family: var(--font-polymath-bold, sans-serif) !important;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem !important;
+  }
+
+  .how-to-apply-text-pink {
+    color: #b53c72 !important;
+  }
+
+  .how-to-apply-before-desc {
+    font-size: 0.98rem !important;
+    line-height: 1.55 !important;
+    color: #555365 !important;
+  }
+
+  /* Cards */
+  .how-to-apply-before-card {
+    padding: 1.75rem 1.35rem 1.5rem !important;
+    border-radius: 20px !important;
+    border: 2px solid transparent !important;
+    background:
+      linear-gradient(#ffffff, #ffffff) padding-box,
+      linear-gradient(to right, #B53C72 0%, #5641E0 100%) border-box !important;
+    box-shadow: 0 4px 20px rgba(18, 9, 56, 0.04) !important;
+  }
+
+  .how-to-apply-pill-badge {
+    font-size: 0.85rem !important;
+    padding: 0.45rem 1.1rem !important;
+    border-radius: 8px !important;
+    background-color: #4a3df5 !important;
+    margin-bottom: 1.25rem !important;
+  }
+
+  /* Gradient Card Title (Compare before you commit & Know the requirement...) */
+  .how-to-apply-card-title {
+    font-size: 1.75rem !important;
+    line-height: 1.18 !important;
+    font-family: var(--font-polymath-bold, sans-serif) !important;
+    background: linear-gradient(to right, #B53C72 0%, #5641E0 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.85rem !important;
+  }
+
+  .how-to-apply-card-desc {
+    font-size: 0.95rem !important;
+    line-height: 1.5 !important;
+    color: #555365 !important;
+    margin-bottom: 1.25rem !important;
+  }
+
+  /* Soft horizontal divider above link & tags in mobile card */
+  .how-to-apply-before-card>div:last-child {
+    border-top: 1px solid #e8e9f2;
+    padding-top: 1rem !important;
+  }
+
+  .how-to-apply-card-link {
+    font-size: 0.95rem !important;
+    font-family: var(--font-figtree-bold, sans-serif) !important;
+    color: #100638 !important;
+    border-bottom: 1.5px solid #100638 !important;
+    padding-bottom: 1px !important;
+  }
+
+  /* Tags inside 2nd card */
+  .how-to-apply-tag-btn {
+    font-size: 0.82rem !important;
+    padding: 0.45rem 1rem !important;
+    font-family: var(--font-figtree-bold, sans-serif) !important;
+  }
+
+  .how-to-apply-tag-btn-dark {
+    background-color: #100638 !important;
+  }
+
+  .how-to-apply-tag-btn-light {
+    background-color: #e2e4ee !important;
+    color: #100638 !important;
+  }
+
+  /* ==========================================================================
+     The Application, Step by Step - Mobile Responsive (max-width: 480px)
+     ========================================================================== */
+  .how-to-apply-steps-pin-container {
+    height: auto !important;
+    position: static !important;
+  }
+
+  .how-to-apply-steps-section {
+    position: static !important;
+    min-height: auto !important;
+    padding-top: 3.5rem !important;
+    padding-bottom: 3.5rem !important;
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+    background-color: #0d0638 !important;
+    display: block !important;
+  }
+
+  .how-to-apply-steps-section .container {
+    padding-left: 0.5rem !important;
+    padding-right: 0.5rem !important;
+  }
+
+  .how-to-apply-steps-header {
+    margin-bottom: 2rem !important;
+    text-align: left;
+  }
+
+  .how-to-apply-steps-subtitle {
+    font-size: 1.15rem !important;
+    font-family: var(--font-figtree-bold, sans-serif) !important;
+    color: #ffffff !important;
+    margin-bottom: 0.5rem !important;
+  }
+
+  .how-to-apply-steps-title {
+    font-size: 2.35rem !important;
+    line-height: 1.12 !important;
+    color: #ffffff !important;
+    font-family: var(--font-polymath-bold, sans-serif) !important;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.85rem !important;
+  }
+
+  .how-to-apply-steps-highlight {
+    color: #ffc400 !important;
+  }
+
+  .how-to-apply-steps-desc {
+    font-size: 0.98rem !important;
+    line-height: 1.55 !important;
+    color: #b3b0cb !important;
+  }
+
+  /* Vertical Stack of Step Cards */
+  .how-to-apply-steps-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    margin-bottom: 2rem !important;
+  }
+
+  .how-to-apply-step-col {
+    width: 100% !important;
+    padding: 0 !important;
+  }
+
+  /* Step Card Header Layout (Number and Heading in the Same Line) */
+  .how-to-apply-step-card {
+    display: grid !important;
+    grid-template-columns: auto 1fr !important;
+    grid-template-rows: auto auto !important;
+    column-gap: 0.95rem !important;
+    row-gap: 0.85rem !important;
+    align-items: center !important;
+    padding: 1.65rem 1.45rem !important;
+    border-radius: 18px !important;
+    border: 1.5px solid rgba(255, 255, 255, 0.08) !important;
+    background-color: #170d46 !important;
+    transform: none !important;
+    box-shadow: none !important;
+  }
+
+  .how-to-apply-step-card-active {
+    border: 1.5px solid #ffbb00 !important;
+    box-shadow: none !important;
+  }
+
+  /* First row: Header div with number, icon is hidden */
+  .how-to-apply-step-card>div:first-child {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    margin-bottom: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+  }
+
+  .how-to-apply-step-icon {
+    display: none !important;
+  }
+
+  .how-to-apply-step-number {
+    width: 40px !important;
+    height: 40px !important;
+    font-size: 0.95rem !important;
+    font-family: var(--font-figtree-bold, sans-serif) !important;
+    background-color: #0f0738 !important;
+    border: 1.5px solid rgba(255, 255, 255, 0.22) !important;
+    color: #ffffff !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  .how-to-apply-step-card-active .how-to-apply-step-number {
+    background-color: #0f0738 !important;
+    border-color: rgba(255, 255, 255, 0.25) !important;
+    color: #ffffff !important;
+  }
+
+  /* Title: placed right next to the number on line 1 */
+  .how-to-apply-step-card-title {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    font-size: 1.45rem !important;
+    line-height: 1.25 !important;
+    font-family: var(--font-polymath-bold, sans-serif) !important;
+    font-weight: 800 !important;
+    color: #ffbb00 !important;
+    margin-bottom: 0 !important;
+  }
+
+  .how-to-apply-step-card-active .how-to-apply-step-card-title {
+    color: #ffbb00 !important;
+  }
+
+  /* Description: spans across both columns underneath */
+  .how-to-apply-step-card-desc {
+    grid-column: 1 / -1 !important;
+    grid-row: 2 !important;
+    font-size: 1.05rem !important;
+    line-height: 1.55 !important;
+    color: #b7b5d2 !important;
+    margin-bottom: 0 !important;
+  }
+
+  .how-to-apply-step-note {
+    grid-column: 1 / -1 !important;
+    grid-row: 3 !important;
+    background-color: rgba(13, 6, 48, 0.9) !important;
+    border: 1px solid rgba(255, 196, 0, 0.3) !important;
+    font-size: 0.78rem !important;
+    color: #ffbb00 !important;
+    padding: 0.65rem 0.85rem !important;
+    margin-top: 0.5rem !important;
+  }
+
+
+  /* Bottom Campus Action Bar & Stacked Buttons */
+  .how-to-apply-campus-bar {
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 1rem !important;
+  }
+
+  .how-to-apply-campus-bar>div {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    gap: 0.85rem !important;
+    order: 1 !important;
+  }
+
+  .how-to-apply-portal-btn {
+    width: 100% !important;
+    text-align: center !important;
+    font-size: 1.3rem !important;
+    font-family: var(--font-figtree-bold, sans-serif) !important;
+    padding: 0.95rem 1.25rem !important;
+    background-color: #ffbb00 !important;
+    color: #100638 !important;
+    border-radius: 50rem !important;
+    border: 2px solid #ffbb00 !important;
+    box-shadow: none !important;
+    display: block !important;
+  }
+
+  .how-to-apply-pay-btn {
+    width: 100% !important;
+    text-align: center !important;
+    font-size: 1.3rem !important;
+    font-family: var(--font-figtree-bold, sans-serif) !important;
+    padding: 0.95rem 1.25rem !important;
+    background-color: #0b0235 !important;
+    color: #ffffff !important;
+    border: 2px solid #ffffff !important;
+    border-radius: 50rem !important;
+    display: block !important;
+  }
+
+  .how-to-apply-campus-text {
+    order: 2 !important;
+    font-size: 0.92rem !important;
+    line-height: 1.5 !important;
+    color: #8c88ab !important;
+    text-align: left !important;
+    margin-top: 0.5rem !important;
+  }
+
+  /* ==========================================================================
+     Documents Section - Mobile Responsive (max-width: 480px)
+     ========================================================================== */
+  .how-to-apply-docs-section {
+    padding-top: 3.5rem !important;
+    padding-bottom: 3.5rem !important;
+    background-color: #ffffff !important;
+  }
+
+  .how-to-apply-docs-header {
+    margin-bottom: 2rem !important;
+    text-align: left;
+  }
+
+  .how-to-apply-docs-subtitle {
+    font-size: 1.15rem !important;
+    font-family: var(--font-figtree-bold, sans-serif) !important;
+    color: #100638 !important;
+    margin-bottom: 0.5rem !important;
+  }
+
+  .how-to-apply-docs-title {
+    font-size: 2.35rem !important;
+    line-height: 1.12 !important;
+    color: #100638 !important;
+    font-family: var(--font-polymath-bold, sans-serif) !important;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.85rem !important;
+  }
+
+  .how-to-apply-docs-purple {
+    color: #5641E0 !important;
+  }
+
+  .how-to-apply-docs-desc {
+    font-size: 0.98rem !important;
+    line-height: 1.55 !important;
+    color: #555365 !important;
+  }
+
+  /* Outer Grid and Card Containers: remove dual outer gradient borders on mobile */
+  .how-to-apply-docs-section .row.g-4 {
+    --bs-gutter-y: 0.85rem !important;
+    margin-bottom: 1.5rem !important;
+  }
+
+  .how-to-apply-docs-card {
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    gap: 0.85rem !important;
+  }
+
+  /* Each Document Item */
+  .how-to-apply-doc-item {
+    background-color: #ffffff !important;
+    border: 1.5px solid #dcdde8 !important;
+    border-radius: 14px !important;
+    padding: 1.1rem 1.15rem !important;
+    gap: 0.95rem !important;
+    box-shadow: none !important;
+  }
+
+  .how-to-apply-doc-arrow {
+    width: 30px !important;
+    height: 30px !important;
+    background-color: #eceff8 !important;
+    border-radius: 8px !important;
+  }
+
+  .how-to-apply-doc-arrow-img {
+    width: 14px !important;
+    height: 13px !important;
+  }
+
+  .how-to-apply-doc-text {
+    font-size: 0.95rem !important;
+    line-height: 1.45 !important;
+    color: #100638 !important;
+    font-family: var(--font-figtree-bold, sans-serif) !important;
+  }
+
+  /* Bottom Grey Preparation List Box */
+  .how-to-apply-docs-disclaimer {
+    background-color: #f1f2f6 !important;
+    border-radius: 16px !important;
+    padding: 1.35rem 1.25rem !important;
+    margin-top: 0.5rem !important;
+  }
+
+  .how-to-apply-docs-info-icon {
+    display: none !important;
+  }
+
+  .how-to-apply-docs-disclaimer-text {
+    font-size: 0.92rem !important;
+    line-height: 1.55 !important;
+    color: #636177 !important;
+  }
+
+  .how-to-apply-docs-disclaimer-text strong {
+    color: #2b283d !important;
+    font-family: var(--font-figtree-bold, sans-serif) !important;
+  }
+
+  .how-to-apply-docs-link {
+    color: #100638 !important;
+    text-decoration: underline !important;
+    font-family: var(--font-figtree-bold, sans-serif) !important;
+  }
+
+  /* ==========================================================================
+     After you apply (The Five Steps) - Mobile Responsive (max-width: 480px)
+     ========================================================================== */
+  .how-to-apply-five-steps-section {
+    padding-top: 3.5rem !important;
+    padding-bottom: 3.5rem !important;
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+    background-color: #0d0638 !important;
+  }
+
+  .how-to-apply-five-steps-section .container {
+    padding-left: 0.5rem !important;
+    padding-right: 0.5rem !important;
+  }
+
+  .how-to-apply-five-steps-header {
+    margin-bottom: 2rem !important;
+    text-align: left;
+  }
+
+  .how-to-apply-five-steps-subtitle {
+    font-size: 1.15rem !important;
+    font-family: var(--font-figtree-bold, sans-serif) !important;
+    color: #ffffff !important;
+    margin-bottom: 0.5rem !important;
+  }
+
+  .how-to-apply-five-steps-title {
+    font-size: 2.35rem !important;
+    line-height: 1.12 !important;
+    color: #ffffff !important;
+    font-family: var(--font-polymath-bold, sans-serif) !important;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.85rem !important;
+  }
+
+  .how-to-apply-five-steps-desc {
+    font-size: 0.98rem !important;
+    line-height: 1.55 !important;
+    color: #b3b0cb !important;
+  }
+
+  /* Stacked Step Cards with White Border */
+  .how-to-apply-five-steps-grid {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
+  .how-to-apply-five-step-col {
+    width: 100% !important;
+    padding: 0 !important;
+  }
+
+  .how-to-apply-five-step-card {
+    background-color: #1a0f4c !important;
+    border: 1.8px solid rgba(255, 255, 255, 0.85) !important;
+    border-radius: 20px !important;
+    padding: 1.65rem 1.45rem !important;
+    box-shadow: none !important;
+    transform: none !important;
+  }
+
+  .how-to-apply-five-step-card>div:first-child {
+    margin-bottom: 1rem !important;
+  }
+
+  .how-to-apply-step-tag {
+    background-color: #271a62 !important;
+    color: #c9c5ed !important;
+    font-family: var(--font-figtree-bold, sans-serif) !important;
+    font-size: 0.82rem !important;
+    letter-spacing: 0.04em !important;
+    padding: 0.35rem 0.85rem !important;
+    border-radius: 8px !important;
+  }
+
+  .how-to-apply-five-step-title {
+    font-size: 1.45rem !important;
+    line-height: 1.25 !important;
+    font-family: var(--font-polymath-bold, sans-serif) !important;
+    font-weight: 800 !important;
+    color: #ffbb00 !important;
+    margin-bottom: 0.75rem !important;
+  }
+
+  .how-to-apply-five-step-desc {
+    font-size: 1.05rem !important;
+    line-height: 1.55 !important;
+    color: #c8c6e2 !important;
+  }
+
+  /* ==========================================================================
+     Fees & Scholarship Section - Mobile Responsive (max-width: 480px)
+     ========================================================================== */
+  .how-to-apply-fees-section {
+    padding-top: 3.5rem !important;
+    padding-bottom: 3.5rem !important;
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+    background-color: #ffffff !important;
+  }
+
+  .how-to-apply-fees-section .container {
+    padding-left: 0.5rem !important;
+    padding-right: 0.5rem !important;
+  }
+
+  .how-to-apply-fees-header {
+    margin-bottom: 2rem !important;
+    text-align: left;
+  }
+
+  .how-to-apply-fees-subtitle {
+    font-size: 1.15rem !important;
+    font-family: var(--font-figtree-bold, sans-serif) !important;
+    color: #100638 !important;
+    margin-bottom: 0.5rem !important;
+  }
+
+  .how-to-apply-fees-title {
+    font-size: 2.35rem !important;
+    line-height: 1.12 !important;
+    color: #100638 !important;
+    font-family: var(--font-polymath-bold, sans-serif) !important;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.25rem !important;
+  }
+
+  .how-to-apply-fees-purple {
+    color: #83409b !important;
+  }
+
+  .how-to-apply-fees-desc {
+    font-size: 0.98rem !important;
+    line-height: 1.55 !important;
+    color: #555365 !important;
+    max-width: 100% !important;
+    margin-bottom: 0.85rem !important;
+  }
+
+  .how-to-apply-fees-desc:last-of-type {
+    margin-bottom: 0 !important;
+  }
+
+  .how-to-apply-fees-header {
+    margin-bottom: 1.25rem !important;
+  }
+
+  .how-to-apply-fees-header .mb-5 {
+    display: none !important;
+    margin-bottom: 0 !important;
+  }
+
+  /* 2x2 Action Cards Grid */
+  .how-to-apply-fees-section .row.g-3 {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 0.9rem !important;
+    margin-bottom: 1.5rem !important;
+    margin-top: 0 !important;
+  }
+
+  .how-to-apply-fees-section .row.g-3>div {
+    width: 100% !important;
+    padding: 0 !important;
+    margin-top: 0 !important;
+  }
+
+  .how-to-apply-fee-card {
+    min-height: 80px !important;
+    padding: 1rem 0.95rem !important;
+    border-radius: 14px !important;
+    border: 1.5px solid #d5d7e6 !important;
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    text-align: left !important;
+    background-color: #ffffff !important;
+  }
+
+  .how-to-apply-fee-card-text {
+    font-size: 1.05rem !important;
+    line-height: 1.3 !important;
+    font-family: var(--font-figtree-bold, sans-serif) !important;
+    font-weight: 800 !important;
+    background: linear-gradient(to right, #B53C72 0%, #5641E0 100%) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    background-clip: text !important;
+    display: inline !important;
+    height: auto !important;
+    width: auto !important;
+  }
+
+  .how-to-apply-fee-card-arrow {
+    font-size: 1.15rem !important;
+    font-weight: 800 !important;
+    background: linear-gradient(to right, #B53C72 0%, #5641E0 100%) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    background-clip: text !important;
+    display: inline-block !important;
+    margin-left: 0.35rem !important;
+  }
+
+  .how-to-apply-fees-disclaimer {
+    font-size: 0.92rem !important;
+    line-height: 1.5 !important;
+    color: #636177 !important;
+  }
+
+  /* ==========================================================================
+     Get Help Section - Mobile Responsive (max-width: 480px)
+     ========================================================================== */
+  .how-to-apply-help-section {
+    padding-top: 3.5rem !important;
+    padding-bottom: 3.5rem !important;
+    background-color: #fafafb !important;
+  }
+
+  .how-to-apply-help-header {
+    margin-bottom: 1.75rem !important;
+    text-align: left !important;
+  }
+
+  .how-to-apply-help-subtitle {
+    font-size: 1.15rem !important;
+    font-family: var(--font-figtree-bold, sans-serif) !important;
+    color: #100638 !important;
+    margin-bottom: 0.4rem !important;
+  }
+
+  .how-to-apply-help-title {
+    font-size: 2.35rem !important;
+    line-height: 1.12 !important;
+    color: #100638 !important;
+    font-family: var(--font-polymath-bold, sans-serif) !important;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.85rem !important;
+  }
+
+  .how-to-apply-help-purple {
+    color: #83409b !important;
+  }
+
+  .how-to-apply-help-desc {
+    font-size: 0.98rem !important;
+    line-height: 1.55 !important;
+    color: #555365 !important;
+  }
+
+  /* Main Help Cards Stack */
+  .how-to-apply-help-card {
+    min-height: auto !important;
+    padding: 1.75rem 1.35rem 1.5rem !important;
+    border-radius: 20px !important;
+    background: #ffffff !important;
+    border: 1.5px solid #dcdde8 !important;
+    box-shadow: none !important;
+    margin-bottom: 0.25rem !important;
+  }
+
+  /* Dark Navy Pill Badges */
+  .how-to-apply-help-badge {
+    background-color: #0f0445 !important;
+    color: #ffffff !important;
+    font-family: var(--font-figtree-bold, sans-serif) !important;
+    font-size: 0.78rem !important;
+    padding: 0.35rem 0.85rem !important;
+    border-radius: 6px !important;
+    margin-bottom: 1.25rem !important;
+  }
+
+  /* Card Headings in Gradient */
+  .how-to-apply-help-card-title {
+    font-size: 1.45rem !important;
+    line-height: 1.25 !important;
+    font-family: var(--font-polymath-bold, sans-serif) !important;
+    background: linear-gradient(to right, #B53C72 0%, #5641E0 100%) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    background-clip: text !important;
+    margin-bottom: 0.85rem !important;
+  }
+
+  .how-to-apply-help-card-desc {
+    font-size: 0.88rem !important;
+    line-height: 1.55 !important;
+    color: #555365 !important;
+    margin-bottom: 1.25rem !important;
+  }
+
+  .how-to-apply-help-card-desc strong {
+    color: #100638 !important;
+  }
+
+  .how-to-apply-help-link {
+    font-size: 0.98rem !important;
+    font-family: var(--font-figtree-bold, sans-serif) !important;
+    color: #100638 !important;
+    border-bottom: 2px solid #100638 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 0.3rem !important;
+  }
+
+  /* Hide watermark background illustrations on mobile */
+  .how-to-apply-help-bg-img {
+    display: none !important;
+  }
+
+  /* Bottom Mini Feature Cards Horizontal Carousel Scroll */
+  .how-to-apply-mini-cards-row {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    scroll-snap-type: x mandatory !important;
+    -webkit-overflow-scrolling: touch !important;
+    gap: 0.75rem !important;
+    margin-left: -0.25rem !important;
+    margin-right: -0.25rem !important;
+    padding-bottom: 0.5rem !important;
+    scrollbar-width: none !important;
+  }
+
+  .how-to-apply-mini-cards-row::-webkit-scrollbar {
+    display: none !important;
+  }
+
+  .how-to-apply-mini-cards-row>div {
+    flex: 0 0 calc(52% - 0.5rem) !important;
+    max-width: calc(52% - 0.5rem) !important;
+    scroll-snap-align: start !important;
+    padding: 0 !important;
+  }
+
+  .how-to-apply-mini-card {
+    min-height: 180px !important;
+    padding: 1.25rem 1.1rem !important;
+    border-radius: 18px !important;
+    border: 1.5px solid #e1e3ed !important;
+    background-color: #ffffff !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    align-items: flex-start !important;
+    text-align: left !important;
+  }
+
+  .how-to-apply-mini-card .d-flex {
+    display: block !important;
+    width: 100% !important;
+    margin-bottom: 0.35rem !important;
+  }
+
+  .how-to-apply-mini-title {
+    font-size: 1rem !important;
+    line-height: 1.25 !important;
+    font-family: var(--font-figtree-bold, sans-serif) !important;
+    color: #100638 !important;
+    margin-bottom: 0.45rem !important;
+  }
+
+  .how-to-apply-mini-arrow {
+    position: absolute !important;
+    bottom: 1.1rem !important;
+    left: 1.1rem !important;
+    margin-left: 0 !important;
+    font-size: 1.15rem !important;
+    color: #100638 !important;
+  }
+
+  .how-to-apply-mini-desc {
+    font-size: 0.85rem !important;
+    line-height: 1.4 !important;
+    color: #636177 !important;
+    margin-bottom: 1.75rem !important;
+  }
+
+  /* Carousel Dots */
+  .how-to-apply-mini-dots {
+    display: flex !important;
+    gap: 0.35rem !important;
+    margin-top: 1.25rem !important;
+  }
+
+  .how-to-apply-mini-dot {
+    width: 14px;
+    height: 5px;
+    border-radius: 10px;
+    background-color: #c5c8d6;
+    display: inline-block;
+  }
+
+  .how-to-apply-mini-dot.active {
+    width: 22px;
+    background-color: #ffbb00;
+  }
+
+  /* ==========================================================================
+     FAQ Section Header - Mobile Responsive (max-width: 480px)
+     ========================================================================== */
+  .how-to-apply-faq-section {
+    padding-top: 3.5rem !important;
+    padding-bottom: 3.5rem !important;
+    background-color: #ffffff !important;
+  }
+
+  .how-to-apply-faq-subtitle {
+    font-size: 1.15rem !important;
+    font-family: var(--font-figtree-bold, sans-serif) !important;
+    color: #100638 !important;
+    margin-bottom: 0.4rem !important;
+    text-transform: capitalize;
+  }
+
+  .how-to-apply-faq-title {
+    font-size: 2.35rem !important;
+    line-height: 1.12 !important;
+    color: #100638 !important;
+    font-family: var(--font-polymath-bold, sans-serif) !important;
+    letter-spacing: -0.02em;
+    margin-bottom: 0 !important;
+  }
+
+  .how-to-apply-faq-desc {
+    display: none !important;
+  }
+}
+
+
+@media (min-width: 768px) and (max-width: 991px) {
+  /* ==========================================================================
+     How to Apply Hero Section - Responsive (768px to 991px)
+     ========================================================================== */
+  .how-to-apply-hero-section {
+    min-height: auto;
+    background-image: url('https://www.paruluniversity.ac.in/wp-content/uploads/2026/09/cirr-background-phone-1.webp') !important;
+    background-size: cover !important;
+    background-position: center top !important;
+    background-repeat: no-repeat !important;
+    padding-top: 8rem !important;
+    padding-bottom: 2rem !important;
+  }
+
+  .how-to-apply-content-col {
+    padding-bottom: 2rem !important;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-inline: auto;
+  }
+
+  /* Badges */
+  .how-to-apply-badges-wrapper {
+    justify-content: center !important;
+    margin-bottom: 1.25rem !important;
+  }
+
+  .how-to-apply-badge {
+    font-size: 0.9rem !important;
+    padding: 0.55rem 1.4rem !important;
+    box-shadow: 0 4px 14px rgba(15, 4, 69, 0.06) !important;
+    border-radius: 50px !important;
+  }
+
+  .how-to-apply-badge-naac {
+    display: none !important;
+  }
+
+  /* Title */
+  .how-to-apply-title {
+    font-size: 2.85rem !important;
+    line-height: 1.12 !important;
+    margin-bottom: 1rem !important;
+    letter-spacing: -0.02em;
+    color: #100638 !important;
+  }
+
+  /* Description */
+  .how-to-apply-description {
+    font-size: 1rem !important;
+    line-height: 1.55 !important;
+    color: #555365 !important;
+    margin-bottom: 1.5rem !important;
+    max-width: 600px !important;
+    padding-inline: 0.5rem;
+  }
+
+  /* Hide Desktop Student Visual */
+  .how-to-apply-desktop-visual-col {
+    display: none !important;
+  }
+
+  /* Mobile Card with campus photo and 5 steps badge overlay */
+  .how-to-apply-mobile-card {
+    display: block !important;
+    width: 100% !important;
+    max-width: 440px;
+    margin-inline: auto;
+    border-radius: 18px !important;
+    border: 1px solid rgba(15, 4, 69, 0.08);
+    background-color: #100638;
+  }
+
+  .how-to-apply-mobile-img {
+    height: 340px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 18px;
+    display: block;
+  }
+
+  .how-to-apply-mobile-card-overlay {
+    background: linear-gradient(180deg,
+        rgba(15, 8, 75, 0) 0%,
+        rgba(17, 10, 85, 0.42) 20%,
+        rgba(17, 9, 86, 0.78) 45%,
+        rgba(15, 6, 76, 0.94) 70%,
+        #0e0544 100%);
+    border-bottom-left-radius: 18px;
+    border-bottom-right-radius: 18px;
+    padding: 3.5rem 1.35rem 1.25rem !important;
+    text-align: left;
+  }
+
+  .how-to-apply-mobile-card-number {
+    font-family: var(--font-polymath-bold, sans-serif);
+    font-size: 3.85rem;
+    line-height: 0.85;
+    color: #ffbb00;
+  }
+
+  .how-to-apply-mobile-card-headline {
+    font-family: var(--font-figtree-bold, sans-serif);
+    font-size: 1.25rem;
+    line-height: 1.2;
+    color: #ffffff;
+  }
+
+  .how-to-apply-mobile-card-sub {
+    font-family: var(--font-figtree-regular, sans-serif);
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.9);
+    margin-top: 0.35rem;
+  }
+
+  /* CTA Buttons - flex-wrap allows single line when wide enough, stacks cleanly when narrow */
+  .how-to-apply-btns-wrapper {
+    width: 100% !important;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    gap: 0.85rem !important;
+    margin-bottom: 1.5rem !important;
+    justify-content: center !important;
+  }
+
+  .how-to-apply-btn {
+    flex: 1 1 210px !important;
+    max-width: 100% !important;
+    text-align: center !important;
+    font-size: 1.05rem !important;
+    line-height: 1.25 !important;
+    font-family: var(--font-figtree-bold, sans-serif) !important;
+    padding: 0.85rem 1.25rem !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 0.35rem !important;
+    white-space: normal !important;
+    word-wrap: break-word !important;
+  }
+
+  .how-to-apply-btn-primary {
+    background-color: #ffbb00 !important;
+    color: #100638 !important;
+    border: 2px solid #ffbb00 !important;
+    box-shadow: none !important;
+  }
+
+  .how-to-apply-btn-arrow {
+    display: inline-block !important;
+    font-size: 1.15rem;
+    line-height: 1;
+    font-weight: 800;
+    flex-shrink: 0 !important;
+  }
+
+  .how-to-apply-btn-outline {
+    background-color: #ffffff !important;
+    color: #100638 !important;
+    border: 2px solid #b6b9cb !important;
+  }
+
+  /* Subtitle note at bottom */
+  .how-to-apply-note {
+    font-size: 0.84rem !important;
+    line-height: 1.45 !important;
+    text-align: center;
+    color: #727182;
+    max-width: 500px;
+  }
+
+  .how-to-apply-bottom-bar {
+    height: 6px;
+    background-color: #ffbb00;
+  }
+
+  /* ==========================================================================
+     Highlights Bar - Mobile Responsive (max-width: 991px)
+     ========================================================================== */
+  .how-to-apply-highlights-bar {
+    background-color: #0b0235 !important;
+    padding-top: 1.5rem !important;
+    padding-bottom: 2rem !important;
+    border-bottom: 6px solid #ffbb00 !important;
+  }
+
+  .how-to-apply-highlights-wrapper {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 1.75rem 1rem !important;
+    padding: 0.5rem 0 !important;
+    align-items: start !important;
+    justify-content: center !important;
+  }
+
+  .how-to-apply-highlight-item {
+    width: 100% !important;
+    text-align: center !important;
+    padding: 0.5rem 0.25rem !important;
+    border-bottom: none !important;
+    position: relative;
+    flex: none !important;
+  }
+
+  .how-to-apply-highlight-item::after {
+    display: none !important;
+  }
+
+  .how-to-apply-highlight-item:last-of-type::after {
+    display: none !important;
+  }
+
+  .how-to-apply-highlight-title {
+    font-size: 2.65rem !important;
+    line-height: 1.12 !important;
+    color: #ffc400 !important;
+    margin-bottom: 0.4rem !important;
+    font-family: var(--font-polymath-bold, sans-serif) !important;
+    font-weight: 800 !important;
+  }
+
+  .how-to-apply-highlight-desc {
+    font-size: 1.25rem !important;
+    line-height: 1.35 !important;
+    color: #ffffff !important;
+    font-family: var(--font-figtree-regular, sans-serif) !important;
+  }
+
+  .how-to-apply-highlight-dot {
+    display: none !important;
+  }
+
+  /* ==========================================================================
+     Before You Apply Section - Responsive (max-width: 991px)
+     ========================================================================== */
+  .how-to-apply-before-section {
+    padding-top: 3.5rem !important;
+    padding-bottom: 3.5rem !important;
+  }
+
+  .how-to-apply-before-header {
+    margin-bottom: 2.25rem !important;
+    text-align: left;
+  }
+
+  .how-to-apply-before-subtitle {
+    font-size: 1.15rem !important;
+    font-family: var(--font-figtree-bold, sans-serif) !important;
+    color: #100638 !important;
+    margin-bottom: 0.5rem !important;
+  }
+
+  .how-to-apply-before-title {
+    font-size: 2.65rem !important;
+    line-height: 1.12 !important;
+    color: #100638 !important;
+    font-family: var(--font-polymath-bold, sans-serif) !important;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem !important;
+  }
+
+  .how-to-apply-text-pink {
+    color: #b53c72 !important;
+  }
+
+  .how-to-apply-before-desc {
+    font-size: 1rem !important;
+    line-height: 1.55 !important;
+    color: #555365 !important;
+    max-width: 650px;
+  }
+
+  /* Cards */
+  .how-to-apply-before-section .row {
+    display: flex !important;
+    flex-wrap: wrap !important;
+  }
+
+  .how-to-apply-before-section .col-lg-6 {
+    width: 50% !important;
+    flex: 0 0 50% !important;
+    max-width: 50% !important;
+    display: flex !important;
+  }
+
+  .how-to-apply-before-card {
+    width: 100% !important;
+    padding: 1.75rem 1.4rem 1.5rem !important;
+    border-radius: 20px !important;
+    border: 2px solid transparent !important;
+    background:
+      linear-gradient(#ffffff, #ffffff) padding-box,
+      linear-gradient(to right, #B53C72 0%, #5641E0 100%) border-box !important;
+    box-shadow: 0 4px 20px rgba(18, 9, 56, 0.04) !important;
+    margin-bottom: 0 !important;
+  }
+
+  .how-to-apply-pill-badge {
+    font-size: 0.85rem !important;
+    padding: 0.45rem 1.1rem !important;
+    border-radius: 8px !important;
+    background-color: #4a3df5 !important;
+    margin-bottom: 1.25rem !important;
+  }
+
+  /* Gradient Card Title (Compare before you commit & Know the requirement...) */
+  .how-to-apply-card-title {
+    font-size: 1.85rem !important;
+    line-height: 1.2 !important;
+    font-family: var(--font-polymath-bold, sans-serif) !important;
+    background: linear-gradient(to right, #B53C72 0%, #5641E0 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.85rem !important;
+  }
+
+  .how-to-apply-card-desc {
+    font-size: 0.98rem !important;
+    line-height: 1.5 !important;
+    color: #555365 !important;
+    margin-bottom: 1.25rem !important;
+  }
+
+  /* Soft horizontal divider above link & tags in card */
+  .how-to-apply-before-card>div:last-child {
+    border-top: 1px solid #e8e9f2;
+    padding-top: 1rem !important;
+  }
+
+  .how-to-apply-card-link {
+    font-size: 0.95rem !important;
+    font-family: var(--font-figtree-bold, sans-serif) !important;
+    color: #100638 !important;
+    border-bottom: 1.5px solid #100638 !important;
+    padding-bottom: 1px !important;
+  }
+
+  /* Tags inside 2nd card */
+  .how-to-apply-tag-btn {
+    font-size: 0.85rem !important;
+    padding: 0.45rem 1rem !important;
+    font-family: var(--font-figtree-bold, sans-serif) !important;
+  }
+
+  .how-to-apply-tag-btn-dark {
+    background-color: #100638 !important;
+  }
+
+  .how-to-apply-tag-btn-light {
+    background-color: #e2e4ee !important;
+    color: #100638 !important;
+  }
+
+  /* ==========================================================================
+     The Application, Step by Step - Responsive (max-width: 991px)
+     ========================================================================== */
+  .how-to-apply-steps-header {
+    margin-bottom: 2.25rem !important;
+    text-align: left;
+  }
+
+  .how-to-apply-steps-subtitle {
+    font-size: 1.15rem !important;
+    font-family: var(--font-figtree-bold, sans-serif) !important;
+    color: #ffffff !important;
+    margin-bottom: 0.5rem !important;
+  }
+
+  .how-to-apply-steps-title {
+    font-size: 2.65rem !important;
+    line-height: 1.12 !important;
+    color: #ffffff !important;
+    font-family: var(--font-polymath-bold, sans-serif) !important;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.85rem !important;
+  }
+
+  .how-to-apply-steps-highlight {
+    color: #ffc400 !important;
+  }
+
+  .how-to-apply-steps-desc {
+    font-size: 1rem !important;
+    line-height: 1.55 !important;
+    color: #b3b0cb !important;
+  }
+
+  /* 5th Card takes full width */
+  .how-to-apply-steps-grid .how-to-apply-step-col:nth-child(5) {
+    width: 100% !important;
+    flex: 0 0 100% !important;
+    max-width: 100% !important;
+  }
+
+  /* Campus Action Bar Buttons - Stacked: Pay fee online on top, Open admission portal on bottom */
+  .how-to-apply-campus-bar .d-flex.flex-wrap {
+    width: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 0.85rem !important;
+  }
+
+  .how-to-apply-pay-btn {
+    order: 1 !important;
+    width: 280px !important;
+    max-width: 100% !important;
+    flex: none !important;
+    text-align: center !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    white-space: normal !important;
+    padding: 0.85rem 1.25rem !important;
+  }
+
+  .how-to-apply-portal-btn {
+    order: 2 !important;
+    width: 280px !important;
+    max-width: 100% !important;
+    flex: none !important;
+    text-align: center !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    white-space: normal !important;
+    padding: 0.85rem 1.25rem !important;
+  }
+
+  /* ==========================================================================
+     Documents Section - Responsive (768px to 991px)
+     ========================================================================== */
+  .how-to-apply-docs-header {
+    margin-bottom: 2.25rem !important;
+  }
+
+  .how-to-apply-docs-subtitle {
+    font-size: 1.15rem !important;
+    font-family: var(--font-figtree-bold, sans-serif) !important;
+    color: #100638 !important;
+    margin-bottom: 0.5rem !important;
+  }
+
+  .how-to-apply-docs-title {
+    font-size: 2.65rem !important;
+    line-height: 1.12 !important;
+    color: #100638 !important;
+    font-family: var(--font-polymath-bold, sans-serif) !important;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.85rem !important;
+  }
+
+  .how-to-apply-docs-purple {
+    color: #7b39a3 !important;
+  }
+
+  .how-to-apply-docs-desc {
+    font-size: 1rem !important;
+    line-height: 1.55 !important;
+    color: #555365 !important;
+    max-width: 650px;
+  }
+
+  .how-to-apply-docs-section .row.g-4 {
+    display: flex !important;
+    flex-wrap: wrap !important;
+  }
+
+  .how-to-apply-docs-section .col-lg-6 {
+    width: 50% !important;
+    flex: 0 0 50% !important;
+    max-width: 50% !important;
+    display: flex !important;
+  }
+
+  .how-to-apply-docs-card {
+    width: 100% !important;
+    height: 100% !important;
+    padding: 1.75rem 1.4rem !important;
+    gap: 0.85rem !important;
+    border-radius: 20px !important;
+    border: 2px solid transparent !important;
+    background:
+      linear-gradient(#ffffff, #ffffff) padding-box,
+      linear-gradient(to right, #B53C72 0%, #5641E0 100%) border-box !important;
+    box-shadow: 0 8px 30px rgba(18, 9, 56, 0.04) !important;
+  }
+
+  .how-to-apply-doc-item {
+    padding: 0.85rem 1rem !important;
+    gap: 0.75rem !important;
+  }
+
+  .how-to-apply-doc-text {
+    font-size: 0.92rem !important;
+    line-height: 1.35 !important;
+  }
+
+  /* ==========================================================================
+     The Five Steps Section - Responsive (768px to 991px): 3 + 2 Grid Layout
+     ========================================================================== */
+  .how-to-apply-five-steps-header {
+    margin-bottom: 2.25rem !important;
+  }
+
+  .how-to-apply-five-steps-subtitle {
+    font-size: 1.15rem !important;
+    font-family: var(--font-figtree-bold, sans-serif) !important;
+    color: #ffffff !important;
+    margin-bottom: 0.5rem !important;
+  }
+
+  .how-to-apply-five-steps-title {
+    font-size: 2.65rem !important;
+    line-height: 1.12 !important;
+    color: #ffffff !important;
+    font-family: var(--font-polymath-bold, sans-serif) !important;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.85rem !important;
+  }
+
+  .how-to-apply-five-steps-desc {
+    font-size: 1rem !important;
+    line-height: 1.55 !important;
+    color: #b3b0cb !important;
+    max-width: 650px;
+  }
+
+  .how-to-apply-five-steps-grid {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+  }
+
+  /* Row 1: Cards 1, 2, 3 (33.33% each) */
+  .how-to-apply-five-step-col {
+    width: 33.3333% !important;
+    flex: 0 0 33.3333% !important;
+    max-width: 33.3333% !important;
+  }
+
+  /* Row 2: Cards 4 and 5 (50% each) */
+  .how-to-apply-five-steps-grid .how-to-apply-five-step-col:nth-child(4),
+  .how-to-apply-five-steps-grid .how-to-apply-five-step-col:nth-child(5) {
+    width: 50% !important;
+    flex: 0 0 50% !important;
+    max-width: 50% !important;
+  }
+
+  .how-to-apply-five-step-card {
+    width: 100% !important;
+    height: 100% !important;
+    padding: 1.5rem 1.25rem !important;
+  }
+
+  .how-to-apply-five-step-title {
+    font-size: 1.25rem !important;
+    line-height: 1.3 !important;
+  }
+
+  .how-to-apply-five-step-desc {
+    font-size: 0.92rem !important;
+    line-height: 1.5 !important;
+  }
+
+  /* ==========================================================================
+     Get Help Section - Responsive (768px to 991px)
+     ========================================================================== */
+  .how-to-apply-help-header {
+    margin-bottom: 2.25rem !important;
+  }
+
+  .how-to-apply-help-subtitle {
+    font-size: 1.15rem !important;
+    font-family: var(--font-figtree-bold, sans-serif) !important;
+    color: #100638 !important;
+    margin-bottom: 0.5rem !important;
+  }
+
+  .how-to-apply-help-title {
+    font-size: 2.65rem !important;
+    line-height: 1.12 !important;
+    color: #100638 !important;
+    font-family: var(--font-polymath-bold, sans-serif) !important;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.85rem !important;
+  }
+
+  .how-to-apply-help-purple {
+    color: #7b39a3 !important;
+  }
+
+  .how-to-apply-help-desc {
+    font-size: 1rem !important;
+    line-height: 1.55 !important;
+    color: #555365 !important;
+    max-width: 650px;
+  }
+
+  /* Both Help Cards in One Row (50% each) */
+  .how-to-apply-help-section .row.g-4 {
+    display: flex !important;
+    flex-wrap: wrap !important;
+  }
+
+  .how-to-apply-help-section .col-lg-6 {
+    width: 50% !important;
+    flex: 0 0 50% !important;
+    max-width: 50% !important;
+    display: flex !important;
+  }
+
+  .how-to-apply-help-card {
+    width: 100% !important;
+    height: 100% !important;
+    padding: 1.75rem 1.4rem 1.5rem !important;
+    border-radius: 20px !important;
+    margin-bottom: 0 !important;
+  }
+
+  .how-to-apply-help-card-title {
+    font-size: 1.65rem !important;
+    line-height: 1.25 !important;
+    margin-bottom: 0.75rem !important;
+  }
+
+  .how-to-apply-help-card-desc {
+    font-size: 0.95rem !important;
+    line-height: 1.55 !important;
+  }
+
+  /* Decrease watermark image opacity inside the cards */
+  .how-to-apply-help-bg-img {
+    opacity: 0.6 !important;
+  }
+
+  /* ==========================================================================
+     Fees & Scholarship Section - Responsive (768px to 991px)
+     ========================================================================== */
+  .how-to-apply-fees-header {
+    margin-bottom: 2rem !important;
+  }
+
+  .how-to-apply-fees-subtitle {
+    font-size: 1.15rem !important;
+    font-family: var(--font-figtree-bold, sans-serif) !important;
+    color: #100638 !important;
+    margin-bottom: 0.5rem !important;
+  }
+
+  .how-to-apply-fees-title {
+    font-size: 2.65rem !important;
+    line-height: 1.12 !important;
+    color: #100638 !important;
+    font-family: var(--font-polymath-bold, sans-serif) !important;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem !important;
+  }
+
+  .how-to-apply-fees-purple {
+    color: #83409b !important;
+  }
+
+  .how-to-apply-fees-desc {
+    font-size: 1rem !important;
+    line-height: 1.55 !important;
+    color: #555365 !important;
+    max-width: 650px;
+  }
+	
+	 /* ==========================================================================
+     FAQ Section - Responsive (768px to 991px)
+     ========================================================================== */
+  .how-to-apply-faq-section {
+    padding-top: 3.5rem !important;
+    padding-bottom: 3.5rem !important;
+  }
+
+  .how-to-apply-faq-subtitle {
+    font-size: 1.15rem !important;
+    font-family: var(--font-figtree-bold, sans-serif) !important;
+    color: #100638 !important;
+    margin-bottom: 0.5rem !important;
+    text-transform: capitalize;
+  }
+
+  .how-to-apply-faq-title {
+    font-size: 2.65rem !important;
+    line-height: 1.12 !important;
+    color: #100638 !important;
+    font-family: var(--font-polymath-bold, sans-serif) !important;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem !important;
+  }
+
+  .how-to-apply-faq-desc {
+    font-size: 1rem !important;
+    line-height: 1.55 !important;
+    color: #555365 !important;
+    margin-bottom: 2rem !important;
+  }
+}
+
+/* ==========================================================================
+   Hero Section - Responsive (992px to 1200px)
+   ========================================================================== */
+@media (min-width: 992px) and (max-width: 1200px) {
+  .how-to-apply-hero-section {
+    min-height: auto !important;
+    padding-top: clamp(8.5rem, 11vw, 10.5rem) !important;
+  }
+
+  .how-to-apply-content-col {
+    padding-top: 1.5rem !important;
+    padding-bottom: 4rem !important;
+  }
+
+  .how-to-apply-student-img {
+    max-height: min(720px, calc(85vh - 1rem)) !important;
+  }
+	
+  .how-to-apply-title {
+    font-size: 2.85rem !important;
+    line-height: 1.1 !important;
+    margin-bottom: 1rem !important;
+  }
+
+  .how-to-apply-badge {
+    font-size: 0.78rem !important;
+    padding: 0.4rem 0.85rem !important;
+  }
+
+  .how-to-apply-description {
+    font-size: 0.98rem !important;
+    line-height: 1.55 !important;
+  }
+
+  .how-to-apply-btn {
+    font-size: 0.92rem !important;
+    padding: 0.75rem 1.45rem !important;
+  }
+
+  .how-to-apply-note {
+    font-size: 0.82rem !important;
+    line-height: 1.45 !important;
+  }
+
+
+  /* Highlights Bar - 992px to 1200px */
+  .how-to-apply-highlights-wrapper {
+    flex-wrap: nowrap !important;
+    gap: 0.5rem !important;
+  }
+
+  .how-to-apply-highlight-title {
+    font-size: 2.15rem !important;
+    line-height: 1.1 !important;
+    white-space: nowrap !important;
+  }
+
+  .how-to-apply-highlight-desc {
+    font-size: 0.95rem !important;
+    line-height: 1.3 !important;
+    white-space: nowrap !important;
+  }
+
+  .how-to-apply-highlight-dot {
+    margin: 0 0.85rem !important;
+  }
+
+  /* Before You Apply Section - 992px to 1200px */
+  .how-to-apply-before-title {
+    font-size: 2.75rem !important;
+    line-height: 1.12 !important;
+  }
+
+  .how-to-apply-before-desc {
+    font-size: 0.98rem !important;
+    line-height: 1.55 !important;
+  }
+
+  .page-id-91260 .how-to-apply-before-card.p-md-5,
+  .how-to-apply-before-card {
+    padding: 2.25rem 1.75rem !important;
+  }
+
+  .how-to-apply-card-title {
+    font-size: 1.75rem !important;
+    line-height: 1.2 !important;
+  }
+
+  .how-to-apply-card-desc {
+    font-size: 0.92rem !important;
+    line-height: 1.55 !important;
+  }
+
+  .how-to-apply-tag-btn {
+    font-size: 0.78rem !important;
+    padding: 0.38rem 0.8rem !important;
+  }
+
+  /* Step by Step Section - 992px to 1200px (5 Cards in 1 Row) */
+  .how-to-apply-steps-subtitle {
+    font-size: 1.45rem !important;
+  }
+
+  .how-to-apply-steps-title {
+    font-size: 2.85rem !important;
+    line-height: 1.12 !important;
+  }
+
+  .how-to-apply-steps-desc {
+    font-size: 0.98rem !important;
+    line-height: 1.55 !important;
+  }
+
+  .how-to-apply-steps-grid {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    gap: 0.75rem !important;
+  }
+
+  .how-to-apply-steps-grid .how-to-apply-step-col {
+    width: 20% !important;
+    flex: 1 1 0 !important;
+    max-width: 20% !important;
+    padding: 0 !important;
+  }
+
+  .how-to-apply-step-card {
+    padding: 1.4rem 1rem !important;
+    border-radius: 16px !important;
+    height: 100% !important;
+  }
+
+  .how-to-apply-step-number {
+    width: 36px !important;
+    height: 36px !important;
+    font-size: 0.85rem !important;
+  }
+
+  .how-to-apply-step-img {
+    width: 18px !important;
+    height: 18px !important;
+  }
+
+  .how-to-apply-step-card-title {
+    font-size: 1.05rem !important;
+    line-height: 1.3 !important;
+    margin-bottom: 0.5rem !important;
+  }
+
+  .how-to-apply-step-card-desc {
+    font-size: 0.82rem !important;
+    line-height: 1.45 !important;
+  }
+
+  .how-to-apply-step-note {
+    font-size: 0.7rem !important;
+    padding: 0.35rem 0.5rem !important;
+  }
+
+  .how-to-apply-campus-bar {
+    padding: 1.25rem 2rem !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+  }
+
+  .how-to-apply-campus-bar > div:last-child {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: 0.85rem !important;
+    flex-shrink: 0 !important;
+  }
+
+  .how-to-apply-campus-text {
+    font-size: 0.95rem !important;
+    margin-bottom: 0 !important;
+  }
+
+  .how-to-apply-portal-btn,
+  .how-to-apply-pay-btn {
+    font-size: 0.9rem !important;
+    padding: 0.65rem 1.4rem !important;
+    white-space: nowrap !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: auto !important;
+  }
+	
+	
+	  /* Documents Section - 992px to 1200px */
+  .how-to-apply-docs-subtitle {
+    font-size: 1.15rem !important;
+    margin-bottom: 0.4rem !important;
+  }
+
+  .how-to-apply-docs-title {
+    font-size: 2.75rem !important;
+    line-height: 1.12 !important;
+    margin-bottom: 0.75rem !important;
+  }
+
+  .how-to-apply-docs-desc {
+    font-size: 0.98rem !important;
+    line-height: 1.55 !important;
+  }
+
+  .page-id-91260 .how-to-apply-docs-card.p-md-5,
+  .how-to-apply-docs-card {
+    padding: 2.25rem 1.75rem !important;
+  }
+
+  .how-to-apply-doc-item {
+    padding: 0.85rem 1rem !important;
+  }
+
+  .how-to-apply-doc-text {
+    font-size: 0.92rem !important;
+    line-height: 1.4 !important;
+  }
+	
+	/* The Five Steps Section ("What happens next") - 992px to 1200px (5 Cards in 1 Row) */
+  .how-to-apply-five-steps-subtitle {
+    font-size: 1.15rem !important;
+    margin-bottom: 0.4rem !important;
+  }
+
+  .how-to-apply-five-steps-title {
+    font-size: 2.75rem !important;
+    line-height: 1.12 !important;
+    margin-bottom: 0.75rem !important;
+  }
+
+  .how-to-apply-five-steps-desc {
+    font-size: 0.98rem !important;
+    line-height: 1.55 !important;
+  }
+
+  .how-to-apply-five-steps-grid {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    gap: 0.75rem !important;
+  }
+
+  .how-to-apply-five-steps-grid .how-to-apply-five-step-col {
+    width: 20% !important;
+    flex: 1 1 0 !important;
+    max-width: 20% !important;
+    padding: 0 !important;
+  }
+
+  .how-to-apply-five-step-card {
+    padding: 1.4rem 1rem !important;
+    border-radius: 16px !important;
+    height: 100% !important;
+  }
+
+  .how-to-apply-step-tag {
+    font-size: 0.75rem !important;
+    padding: 0.3rem 0.65rem !important;
+  }
+
+  .how-to-apply-five-step-title {
+    font-size: 1.05rem !important;
+    line-height: 1.3 !important;
+    margin-bottom: 0.5rem !important;
+  }
+
+  .how-to-apply-five-step-desc {
+    font-size: 0.82rem !important;
+    line-height: 1.45 !important;
+  }
+	
+	/* Fees & Scholarship Section - 992px to 1200px */
+  .how-to-apply-fees-subtitle {
+    font-size: 1.15rem !important;
+    margin-bottom: 0.4rem !important;
+  }
+
+  .how-to-apply-fees-title {
+    font-size: 2.75rem !important;
+    line-height: 1.12 !important;
+    margin-bottom: 0.85rem !important;
+  }
+
+  .how-to-apply-fees-desc {
+    font-size: 0.98rem !important;
+    line-height: 1.55 !important;
+  }
+
+  .how-to-apply-fees-link {
+    font-size: 0.98rem !important;
+  }
+
+  .how-to-apply-fee-card {
+    min-height: 68px !important;
+    padding: 0.85rem 0.65rem !important;
+  }
+
+  .how-to-apply-fee-card-text,
+  .how-to-apply-fee-card-arrow {
+    font-size: 1.05rem !important;
+  }
+
+  .how-to-apply-fees-disclaimer {
+    font-size: 0.85rem !important;
+  }
+	
+	/* Get Help Section - 992px to 1200px */
+  .how-to-apply-help-subtitle {
+    font-size: 1.15rem !important;
+    margin-bottom: 0.4rem !important;
+  }
+
+  .how-to-apply-help-title {
+    font-size: 2.75rem !important;
+    line-height: 1.12 !important;
+    margin-bottom: 0.75rem !important;
+  }
+
+  .how-to-apply-help-desc {
+    font-size: 0.98rem !important;
+    line-height: 1.55 !important;
+  }
+
+  .page-id-91260 .how-to-apply-help-card.p-md-5,
+  .how-to-apply-help-card {
+    padding: 2.25rem 1.75rem !important;
+    min-height: 300px !important;
+  }
+
+  .how-to-apply-help-card-title {
+    font-size: 1.75rem !important;
+    line-height: 1.2 !important;
+    margin-bottom: 0.75rem !important;
+  }
+
+  .how-to-apply-help-card-desc {
+    font-size: 0.92rem !important;
+    line-height: 1.5 !important;
+  }
+
+  .how-to-apply-help-link {
+    font-size: 0.95rem !important;
+  }
+
+  .how-to-apply-help-bg-img {
+    opacity: 0.6 !important;
+  }
+
+  .how-to-apply-bg-portal {
+    width: 110px !important;
+  }
+
+  .how-to-apply-bg-eligibility {
+    width: 120px !important;
+  }
+
+  /* Bottom 4 Feature Mini Cards */
+  .how-to-apply-mini-card {
+    padding: 1.15rem 1rem !important;
+    min-height: 115px !important;
+  }
+
+  .how-to-apply-mini-title {
+    font-size: 1rem !important;
+    line-height: 1.3 !important;
+  }
+
+  .how-to-apply-mini-desc {
+    font-size: 0.82rem !important;
+    line-height: 1.45 !important;
+  }
+	
+	
+  /* FAQ Section - 992px to 1200px (Header fonts only) */
+  .how-to-apply-faq-subtitle {
+    font-size: 1.15rem !important;
+    margin-bottom: 0.4rem !important;
+  }
+
+  .how-to-apply-faq-title {
+    font-size: 2.75rem !important;
+    line-height: 1.12 !important;
+    margin-bottom: 0.75rem !important;
+  }
+
+  .how-to-apply-faq-desc {
+    font-size: 0.98rem !important;
+    line-height: 1.55 !important;
+  }
+}
+
+/* ==========================================================================
+   Hero Section - Responsive (1201px to 1300px)
+   ========================================================================== */
+/* @media (min-width: 1201px) and (max-width: 1300px) {
+  .how-to-apply-hero-section {
+    min-height: auto !important;
+    padding-top: clamp(10.5rem, 13vw, 13.5rem) !important;
+  }
+
+  .how-to-apply-content-col {
+    padding-top: 2rem !important;
+    padding-bottom: 3.5rem !important;
+  }
+} */
+
+/* ==========================================================================
+   Hero - no vh height, spacing controlled per breakpoint (1301px and up)
+   ========================================================================== */
+@media (min-width: 1201px) {
+  .how-to-apply-hero-section {
+    min-height: auto !important;      /* cancels 95vh and the 90/80/70vh rules */
+    padding-top: 10.5rem !important;  /* navbar height + gap */
+  }
+
+  .how-to-apply-content-col {
+    padding-top: 1rem !important;
+    padding-bottom: 4rem !important;
+  }
+
+  .how-to-apply-student-img {
+    /* scales with screen WIDTH, not height */
+    max-height: clamp(500px, 38vw, 680px) !important;
+  }
+}
+
+@media (min-width: 1600px) {
+  .how-to-apply-hero-section {
+    padding-top: 12rem !important;
+  }
+}
+
+@media (min-width: 1920px) {
+  .how-to-apply-hero-section {
+    padding-top: 13rem !important;
+  }
+  .how-to-apply-content-col {
+    padding-bottom: 5rem !important;
+  }
+}
+
