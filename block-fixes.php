@@ -28,6 +28,13 @@ $pu_tours_default_videos = array(
   array('id' => 'tour-12', 'title' => 'Ayurveda Tour', 'videoId' => 'Cy4rIpjHlH8', 'embedUrl' => 'https://www.youtube.com/embed/Cy4rIpjHlH8'),
 );
 
+$pu_tours_default_thumbs_by_id = array();
+foreach ($pu_tours_default_videos as $def_vid) {
+  if (!empty($def_vid['videoId']) && !empty($def_vid['thumb'])) {
+    $pu_tours_default_thumbs_by_id[$def_vid['videoId']] = $def_vid['thumb'];
+  }
+}
+
 $pu_tours_hero_videos = array();
 if (have_rows('pu-tours-hero-videos')) {
   $video_idx = 1;
@@ -51,6 +58,8 @@ if (have_rows('pu-tours-hero-videos')) {
         $item['thumb'] = $v_thumb['url'];
       } elseif (is_string($v_thumb) && $v_thumb !== '') {
         $item['thumb'] = $v_thumb;
+      } elseif (!empty($pu_tours_default_thumbs_by_id[$v_id])) {
+        $item['thumb'] = $pu_tours_default_thumbs_by_id[$v_id];
       }
       $pu_tours_hero_videos[] = $item;
       $video_idx++;
@@ -6224,7 +6233,7 @@ if ($pu_tours_inc_show):
         <!-- RIGHT CALLBACK FORM -->
         <div class="col-lg-6">
 
-          <div class="callback-card bg-white p-4 p-md-5 rounded-4 shadow-lg text-start">
+          <div class="callback-card bg-white p-0 p-md-5 rounded-4 shadow-lg text-start">
 
             <h3 class="font-700 text-center mt-4 callback-heading">
               Request a callback
