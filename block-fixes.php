@@ -3500,6 +3500,53 @@ if ($pu_tours_ve_show):
 
   <div class="pu-tours-video-exposure-slider-wrapper">
     <div class="pu-tours-video-exposure-slider">
+      <?php if (have_rows('pu-tours-video-exposure-slides')): ?>
+        <?php $ve_idx = 1; ?>
+        <?php while (have_rows('pu-tours-video-exposure-slides')): the_row();
+          $ve_label     = trim((string) get_sub_field('pu-tours-video-exposure-slide-label'));
+          $ve_yt_raw    = trim((string) get_sub_field('pu-tours-video-exposure-slide-url'));
+          $ve_alt       = trim((string) get_sub_field('pu-tours-video-exposure-slide-alt')) ?: 'Official tour film thumbnail';
+          $ve_thumb_fld = get_sub_field('pu-tours-video-exposure-slide-thumb');
+
+          $ve_vid_id = $ve_yt_raw;
+          if ($ve_yt_raw !== '' && preg_match('%(?:youtube(?:-nocookie)?\.com/(?:[^/]+/.+/|(?:v|e(?:mbed)?)/|.*[?&]v=)|youtu\.be/)([^"&?/ ]{11})%i', $ve_yt_raw, $m)) {
+            $ve_vid_id = $m[1];
+          }
+          $ve_watch_url = ($ve_vid_id !== '') ? ('https://www.youtube.com/watch?v=' . $ve_vid_id) : $ve_yt_raw;
+
+          $ve_thumb_url = '';
+          $ve_fallback_url = ($ve_vid_id !== '') ? ('https://img.youtube.com/vi/' . $ve_vid_id . '/hqdefault.jpg') : '';
+          if (is_array($ve_thumb_fld) && !empty($ve_thumb_fld['url'])) {
+            $ve_thumb_url = $ve_thumb_fld['url'];
+          } elseif (is_string($ve_thumb_fld) && $ve_thumb_fld !== '') {
+            $ve_thumb_url = $ve_thumb_fld;
+          } elseif ($ve_vid_id !== '') {
+            $ve_thumb_url = 'https://img.youtube.com/vi/' . $ve_vid_id . '/maxresdefault.jpg';
+          }
+
+          if ($ve_watch_url !== ''):
+        ?>
+        <div class="pu-tours-video-exposure-slide px-1">
+          <div class="pu-tours-video-thumbnail-wrapper position-relative overflow-hidden">
+            <div class="pu-tours-video-label position-absolute top-0 start-0 m-3 z-2"><?php echo esc_html($ve_label !== '' ? $ve_label : str_pad((string) $ve_idx, 2, '0', STR_PAD_LEFT)); ?></div>
+            <a href="<?php echo esc_url($ve_watch_url); ?>" target="_blank" rel="noopener noreferrer" class="d-block w-100 h-100">
+              <?php if ($ve_thumb_url !== ''): ?>
+                <img src="<?php echo esc_url($ve_thumb_url); ?>"
+                  <?php if ($ve_fallback_url !== ''): ?>onerror="this.onerror=null; this.src='<?php echo esc_url($ve_fallback_url); ?>';"<?php endif; ?>
+                  alt="<?php echo esc_attr($ve_alt); ?>"
+                  class="w-100 h-100 object-fit-cover pu-tours-video-thumbnail">
+              <?php endif; ?>
+              <div class="pu-tours-video-play-btn position-absolute top-50 start-50 translate-middle z-2">
+                <svg width="67" height="67" viewBox="0 0 67 67" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="33.5" cy="33.5" r="32" fill="rgba(255, 255, 255, 0.2)" stroke="white" stroke-width="2" />
+                  <path d="M25 20L45 33.5L25 47V20Z" fill="white" />
+                </svg>
+              </div>
+            </a>
+          </div>
+        </div>
+        <?php $ve_idx++; endif; endwhile; ?>
+      <?php else: ?>
       <!-- Slide 1 -->
       <div class="pu-tours-video-exposure-slide px-1">
         <div class="pu-tours-video-thumbnail-wrapper position-relative overflow-hidden">
@@ -4149,53 +4196,6 @@ if ($pu_tours_ve_show):
         </div>
       </div>
 
-      <!-- Extra Video Slides Added via ACF -->
-      <?php if (have_rows('pu-tours-video-exposure-slides')): ?>
-        <?php $ve_idx = 37; ?>
-        <?php while (have_rows('pu-tours-video-exposure-slides')): the_row();
-          $ve_label     = trim((string) get_sub_field('pu-tours-video-exposure-slide-label'));
-          $ve_yt_raw    = trim((string) get_sub_field('pu-tours-video-exposure-slide-url'));
-          $ve_alt       = trim((string) get_sub_field('pu-tours-video-exposure-slide-alt')) ?: 'Official tour film thumbnail';
-          $ve_thumb_fld = get_sub_field('pu-tours-video-exposure-slide-thumb');
-
-          $ve_vid_id = $ve_yt_raw;
-          if ($ve_yt_raw !== '' && preg_match('%(?:youtube(?:-nocookie)?\.com/(?:[^/]+/.+/|(?:v|e(?:mbed)?)/|.*[?&]v=)|youtu\.be/)([^"&?/ ]{11})%i', $ve_yt_raw, $m)) {
-            $ve_vid_id = $m[1];
-          }
-          $ve_watch_url = ($ve_vid_id !== '') ? ('https://www.youtube.com/watch?v=' . $ve_vid_id) : $ve_yt_raw;
-
-          $ve_thumb_url = '';
-          $ve_fallback_url = ($ve_vid_id !== '') ? ('https://img.youtube.com/vi/' . $ve_vid_id . '/hqdefault.jpg') : '';
-          if (is_array($ve_thumb_fld) && !empty($ve_thumb_fld['url'])) {
-            $ve_thumb_url = $ve_thumb_fld['url'];
-          } elseif (is_string($ve_thumb_fld) && $ve_thumb_fld !== '') {
-            $ve_thumb_url = $ve_thumb_fld;
-          } elseif ($ve_vid_id !== '') {
-            $ve_thumb_url = 'https://img.youtube.com/vi/' . $ve_vid_id . '/maxresdefault.jpg';
-          }
-
-          if ($ve_watch_url !== ''):
-        ?>
-        <div class="pu-tours-video-exposure-slide px-1">
-          <div class="pu-tours-video-thumbnail-wrapper position-relative overflow-hidden">
-            <div class="pu-tours-video-label position-absolute top-0 start-0 m-3 z-2"><?php echo esc_html($ve_label !== '' ? $ve_label : str_pad((string) $ve_idx, 2, '0', STR_PAD_LEFT)); ?></div>
-            <a href="<?php echo esc_url($ve_watch_url); ?>" target="_blank" rel="noopener noreferrer" class="d-block w-100 h-100">
-              <?php if ($ve_thumb_url !== ''): ?>
-                <img src="<?php echo esc_url($ve_thumb_url); ?>"
-                  <?php if ($ve_fallback_url !== ''): ?>onerror="this.onerror=null; this.src='<?php echo esc_url($ve_fallback_url); ?>';"<?php endif; ?>
-                  alt="<?php echo esc_attr($ve_alt); ?>"
-                  class="w-100 h-100 object-fit-cover pu-tours-video-thumbnail">
-              <?php endif; ?>
-              <div class="pu-tours-video-play-btn position-absolute top-50 start-50 translate-middle z-2">
-                <svg width="67" height="67" viewBox="0 0 67 67" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <circle cx="33.5" cy="33.5" r="32" fill="rgba(255, 255, 255, 0.2)" stroke="white" stroke-width="2" />
-                  <path d="M25 20L45 33.5L25 47V20Z" fill="white" />
-                </svg>
-              </div>
-            </a>
-          </div>
-        </div>
-        <?php $ve_idx++; endif; endwhile; ?>
       <?php endif; ?>
     </div>
   </div>
